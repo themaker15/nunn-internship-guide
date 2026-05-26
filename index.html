@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🐧 นุ่นน's Internship Guide — PTT Rayong</title>
+  <meta name="description" content="คู่มือเตรียมฝึกงานโรงแยกก๊าซระยอง ปตท. สำหรับนุ่นน — เรียนรู้แบบสนุก ไม่เครียด"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<!-- ===================== SPLASH ===================== -->
+<div id="splash-screen" class="splash-screen">
+  <div class="splash-content">
+    <div class="splash-mascots">
+      <img src="assets/mascot_penguin.png" class="splash-mascot-img penguin-splash" alt="เพนกวินขนมปัง"/>
+      <img src="assets/mascot_gwinn.png" class="splash-mascot-img gwinn-splash" alt="กวิ้นกลม"/>
+      <img src="assets/mascot_panda.png" class="splash-mascot-img panda-splash" alt="แพนด้า"/>
+    </div>
+    <div class="splash-bubbles">
+      <div class="speech-bubble left">เราจะอยู่เคียงข้างนุ่นน<br>ตลอด 2 เดือนนะคะ! 💕</div>
+      <div class="speech-bubble center">สวัสดีนุ่นน!<br>กวิ้นมาช่วยสอนด้วย! 🔧</div>
+      <div class="speech-bubble right">ไม่ต้องกลัวนะ<br>เราพร้อมช่วยเสมอ! 🌟</div>
+    </div>
+    <h1 class="splash-title">นุ่นน's<br><span class="splash-grad">Internship Guide</span></h1>
+    <p class="splash-sub">🏭 โรงแยกก๊าซธรรมชาติระยอง ปตท.<br><span class="en-muted">PTT Natural Gas Separation Plant — Rayong</span></p>
+    <button class="btn-start" onclick="startApp()">
+      เริ่มเตรียมตัวเลย! 🚀
+    </button>
+  </div>
+</div>
+
+<!-- ===================== MAIN APP ===================== -->
+<div id="main-app" class="main-app hidden">
+
+  <!-- NAV -->
+  <nav class="top-nav">
+    <div class="nav-brand">
+      <img src="assets/mascot_gwinn.png" class="nav-mascot-img" alt=""/>
+      <span>นุ่นน's Guide</span>
+    </div>
+    <div class="nav-xp">
+      <span class="xp-star">⭐</span>
+      <span id="nav-xp-val">0</span> XP
+      <span class="lv-chip" id="nav-lv">Lv.1</span>
+    </div>
+    <div class="nav-streak" id="nav-streak">🔥 <span id="streak-val">0</span></div>
+  </nav>
+
+  <!-- ===================== HOME ===================== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-hero">
+      <div class="hero-mascots">
+        <img src="assets/mascot_penguin.png" class="hero-mascot float-a" alt="กวิ้นขนมปัง"/>
+        <img src="assets/mascot_gwinn_wave.png" class="hero-mascot float-c hero-mascot-gwinn" alt="น้องกวิ้นกลม"/>
+        <img src="assets/mascot_panda.png" class="hero-mascot float-b" alt="หมีแพนด้า"/>
+      </div>
+      <div class="hero-text">
+        <h1 id="hero-greeting">สวัสดีค่ะ นุ่นน! 👋</h1>
+        <p class="hero-sub">วันนี้จะเรียนรู้เรื่องอะไร?<br><span class="en-muted">What would you like to explore today?</span></p>
+      </div>
+      <div class="xp-bar-row">
+        <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+        <span class="xp-num" id="xp-num">0 / 100 XP</span>
+      </div>
+    </div>
+
+    <!-- MEET THE CREW -->
+    <div class="section-label">🐧 เพื่อนคู่ใจของนุ่นน</div>
+    <div class="crew-card" onclick="toggleCrew()">
+      <div class="crew-header">
+        <div class="crew-avatars">
+          <img src="assets/mascot_penguin.png" class="crew-av" alt=""/>
+          <img src="assets/mascot_gwinn.png" class="crew-av crew-av-gwinn" alt=""/>
+          <img src="assets/mascot_panda.png" class="crew-av" alt=""/>
+        </div>
+        <div class="crew-title">แนะนำตัว 3 เพื่อนคู่ใจ ✨</div>
+        <div class="crew-chevron" id="crew-chevron">▼</div>
+      </div>
+      <div class="crew-body" id="crew-body">
+        <div class="crew-members">
+
+          <div class="crew-member">
+            <img src="assets/mascot_penguin.png" class="crew-member-img" alt="กวิ้น"/>
+            <div class="crew-member-name">กวิ้น 🍞</div>
+            <div class="crew-member-role">เพนกวินขนมปัง<br><span class="en-muted">Emotional Support</span></div>
+            <div class="crew-member-desc">เพื่อนที่คอยให้กำลังใจ บอกว่านุ่นนเก่งมากเสมอ 💕</div>
+          </div>
+
+          <div class="crew-member crew-member-gwinn">
+            <div class="crew-gwinn-photo-wrap">
+              <img src="assets/gwinn_real_1.jpg" class="crew-real-photo" alt="รูปจริงของกวิ้น"/>
+              <div class="crew-real-label">ตัวจริง! 📸</div>
+            </div>
+            <img src="assets/mascot_gwinn.png" class="crew-member-img" alt="กวิ้นกลม"/>
+            <div class="crew-member-name">กวิ้น 🐧</div>
+            <div class="crew-member-role">ผู้เชี่ยวชาญวิศวกรรม<br><span class="en-muted">Engineering Expert</span></div>
+            <div class="crew-member-desc">วิศวกรกลมผู้เชี่ยวชาญ P&ID / PFD สอนแบบโรงงานเลย! 🔧</div>
+          </div>
+
+          <div class="crew-member">
+            <img src="assets/mascot_panda.png" class="crew-member-img" alt="แพนด้า"/>
+            <div class="crew-member-name">แพนด้า 🐼</div>
+            <div class="crew-member-role">นักจิตวิทยาน้อย<br><span class="en-muted">Mindset Coach</span></div>
+            <div class="crew-member-desc">ความวิตกกังวลเป็นเรื่องปกติ เราเข้าใจนุ่นนนะคะ 🌿</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULES -->
+    <div class="section-label">📚 เนื้อหาทั้งหมด</div>
+    <div class="modules-list">
+
+      <div class="mod-card" onclick="nav('plant-overview')">
+        <div class="mod-icon">🏭</div>
+        <div class="mod-body">
+          <div class="mod-badge easy">เริ่มต้นที่นี่</div>
+          <div class="mod-title">ภาพรวมโรงแยกก๊าซระยอง</div>
+          <div class="mod-en">PTT Rayong Plant Overview</div>
+          <div class="mod-desc">เส้นทางก๊าซจากอ่าวไทย → ผลิตภัณฑ์ + ประสบการณ์จริงจากคนที่เคยไป</div>
+        </div>
+        <div class="mod-arrow">›</div>
+      </div>
+
+      <div class="mod-card" onclick="nav('chemistry-basics')">
+        <div class="mod-icon">⚗️</div>
+        <div class="mod-body">
+          <div class="mod-badge medium">พื้นฐาน</div>
+          <div class="mod-title">เคมีพื้นฐาน &amp; กระบวนการ</div>
+          <div class="mod-en">Chemistry Foundations &amp; Processes</div>
+          <div class="mod-desc">ทบทวนสิ่งที่เรียนมา + คำศัพท์ที่ใช้จริงในโรงงาน (ภาษาพี่พนักงาน)</div>
+        </div>
+        <div class="mod-arrow">›</div>
+      </div>
+
+      <div class="mod-card mod-card-gwinn" onclick="nav('engineering-basics')">
+        <div class="mod-icon-wrap">
+          <img src="assets/mascot_gwinn_think.png" class="mod-gwinn-icon" alt=""/>
+        </div>
+        <div class="mod-body">
+          <div class="mod-badge" style="background:rgba(72,219,251,.15);color:var(--teal)">พี่กวิ้นสอนเอง!</div>
+          <div class="mod-title">การอ่านแบบ P&amp;ID / PFD 🔧</div>
+          <div class="mod-en">P&amp;ID &amp; PFD Diagram Reading</div>
+          <div class="mod-desc">เข้าใจแบบแปลนโรงงานเบื้องต้น สัญลักษณ์เครื่องมือวัด เดินไล่สายท่อแบบมือโปร</div>
+        </div>
+        <div class="mod-arrow">›</div>
+      </div>
+
+      <div class="mod-card" onclick="nav('quiz-mode')">
+        <div class="mod-icon">🎯</div>
+        <div class="mod-body">
+          <div class="mod-badge quiz">ทดลองทำ</div>
+          <div class="mod-title">Mini Quiz — ทดสอบเบาๆ</div>
+          <div class="mod-en">Light Knowledge Check</div>
+          <div class="mod-desc">ไม่หนัก ไม่กดดัน! ทำแล้วได้ XP + คำอธิบายทุกข้อ 💕</div>
+        </div>
+        <div class="mod-arrow">›</div>
+      </div>
+
+      <div class="mod-card mod-card-soft" onclick="nav('internship-life')">
+        <div class="mod-icon">💼</div>
+        <div class="mod-body">
+          <div class="mod-badge soft">ชีวิตจริง</div>
+          <div class="mod-title">การใช้ชีวิตระหว่างฝึกงาน</div>
+          <div class="mod-en">Internship Life &amp; Workplace Skills</div>
+          <div class="mod-desc">การวางตัว, สื่อสาร, รับมือความเครียด, คำแนะนำจากคนที่เคยไป</div>
+        </div>
+        <div class="mod-arrow">›</div>
+      </div>
+
+      <div class="mod-card mod-card-safety" onclick="nav('life-safety')">
+        <div class="mod-icon">🛡️</div>
+        <div class="mod-body">
+          <div class="mod-badge safety">สำคัญมาก</div>
+          <div class="mod-title">ความปลอดภัยในชีวิต — สำหรับนุ่นน</div>
+          <div class="mod-en">Personal Safety Guide</div>
+          <div class="mod-desc">อยู่คนเดียวที่ระยอง 2 เดือน — รู้ทัน มีสติ ปลอดภัย 💕</div>
+        </div>
+        <div class="mod-arrow">›</div>
+      </div>
+
+    </div>
+
+    <!-- ENCOURAGEMENT -->
+    <div class="enc-card" id="enc-card">
+      <img src="assets/mascot_gwinn_sleepy.png" class="enc-img" id="enc-img" alt=""/>
+      <div class="enc-msg" id="enc-msg">นุ่นนเก่งมากเลยที่เตรียมตัวล่วงหน้านะคะ! 💕</div>
+    </div>
+
+    <!-- BADGES -->
+    <div class="section-label">🏅 Achievements</div>
+    <div class="badges-row" id="badges-row"></div>
+
+  </div>
+
+  <!-- ===================== PLANT OVERVIEW ===================== -->
+  <div id="screen-plant-overview" class="screen hidden">
+    <div class="screen-hdr">
+      <button class="btn-back" onclick="nav('home')">‹ กลับ</button>
+      <div><div class="screen-title">🏭 ภาพรวมโรงแยกก๊าซ</div><div class="screen-en">PTT Rayong Plant Overview</div></div>
+    </div>
+    <div id="content-plant-overview"></div>
+  </div>
+
+  <!-- ===================== CHEMISTRY BASICS ===================== -->
+  <div id="screen-chemistry-basics" class="screen hidden">
+    <div class="screen-hdr">
+      <button class="btn-back" onclick="nav('home')">‹ กลับ</button>
+      <div><div class="screen-title">⚗️ เคมีพื้นฐาน &amp; กระบวนการ</div><div class="screen-en">Chemistry Foundations</div></div>
+    </div>
+    <div id="content-chemistry-basics"></div>
+  </div>
+
+  <!-- ===================== ENGINEERING BASICS ===================== -->
+  <div id="screen-engineering-basics" class="screen hidden">
+    <div class="screen-hdr">
+      <button class="btn-back" onclick="nav('home')">‹ กลับ</button>
+      <img src="assets/mascot_gwinn_think.png" style="width:38px;height:38px;object-fit:contain" alt=""/>
+      <div><div class="screen-title">🔧 การอ่านแบบ P&amp;ID / PFD</div><div class="screen-en">P&amp;ID &amp; PFD Diagrams — Taught by Gwinn</div></div>
+    </div>
+    <div id="content-engineering-basics"></div>
+  </div>
+
+  <!-- ===================== QUIZ ===================== -->
+  <div id="screen-quiz-mode" class="screen hidden">
+    <div class="screen-hdr">
+      <button class="btn-back" onclick="nav('home')">‹ กลับ</button>
+      <div><div class="screen-title">🎯 Mini Quiz</div><div class="screen-en">Light Knowledge Check</div></div>
+    </div>
+    <div id="content-quiz-mode"></div>
+  </div>
+
+  <!-- ===================== INTERNSHIP LIFE ===================== -->
+  <div id="screen-internship-life" class="screen hidden">
+    <div class="screen-hdr">
+      <button class="btn-back" onclick="nav('home')">‹ กลับ</button>
+      <div><div class="screen-title">💼 การใช้ชีวิตระหว่างฝึกงาน</div><div class="screen-en">Internship Life</div></div>
+    </div>
+    <div id="content-internship-life"></div>
+  </div>
+
+  <!-- ===================== LIFE SAFETY ===================== -->
+  <div id="screen-life-safety" class="screen hidden">
+    <div class="screen-hdr">
+      <button class="btn-back" onclick="nav('home')">‹ กลับ</button>
+      <div><div class="screen-title">🛡️ ความปลอดภัยในชีวิต</div><div class="screen-en">Personal Safety — For Nunn</div></div>
+    </div>
+    <div id="content-life-safety"></div>
+  </div>
+
+</div>
+
+<!-- XP TOAST -->
+<div class="xp-toast hidden" id="xp-toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

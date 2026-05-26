@@ -1,0 +1,673 @@
+// ============================================================
+// นุ่นน's PTT Rayong Internship Guide — App Logic
+// ============================================================
+
+// ─── STATE ───────────────────────────────────────────────────
+let S = {
+  xp: 0, level: 1, streak: 0,
+  badges: [], completedQuizzes: 0,
+  quizState: null
+};
+
+const XP_PER_LEVEL = 100;
+const LEVELS = [
+  { n: 1, title: 'มือใหม่', icon: '🐣' },
+  { n: 2, title: 'เริ่มแล้ว', icon: '📚' },
+  { n: 3, title: 'ตั้งใจมาก', icon: '⚗️' },
+  { n: 4, title: 'วิศวกรน้อย', icon: '🔧' },
+  { n: 5, title: 'พร้อมฝึกงาน!', icon: '🏆' }
+];
+const ALL_BADGES = [
+  { id: 'first_read',  icon: '📖', name: 'เปิดอ่านแล้ว!',    cond: s => s.completedQuizzes >= 0 && s.xp >= 10 },
+  { id: 'first_quiz',  icon: '🎯', name: 'ทำ Quiz แรก!',      cond: s => s.completedQuizzes >= 1 },
+  { id: 'xp_100',      icon: '⭐', name: '100 XP!',           cond: s => s.xp >= 100 },
+  { id: 'safety_read', icon: '🛡️', name: 'Safety Aware',      cond: s => s.badges.includes('safety_read') },
+  { id: 'plant_pro',   icon: '🏭', name: 'Plant Explorer',    cond: s => s.badges.includes('plant_pro') },
+  { id: 'xp_300',      icon: '💫', name: '300 XP!',           cond: s => s.xp >= 300 },
+  { id: 'streak_3',    icon: '🔥', name: '3-Day Streak!',     cond: s => s.streak >= 3 }
+];
+const ENCOURAGEMENTS = [
+  'นุ่นนเก่งมากเลยที่เตรียมตัวล่วงหน้านะคะ! 💕',
+  'ไม่มีใครรู้ทุกอย่างตั้งแต่วันแรก ค่อยๆ เรียนไปด้วยกันนะคะ 🐧',
+  'พี่ๆ ที่โรงงานอยากให้นุ่นนสำเร็จทุกคนเลยค่ะ 💖',
+  'ทุกคำถามที่กล้าถามคือก้าวหนึ่งที่เก่งขึ้น! ✨',
+  'ความกังวลเป็นเรื่องปกติมากค่ะ แม้วิศวกรอาวุโสก็เคยรู้สึกแบบนี้ 🐼',
+  'เราเชื่อว่านุ่นนจะผ่านการฝึกงานได้อย่างสวยงามเลยค่ะ! 🌟'
+];
+const MASCOT_QUIZ_HINTS = {
+  easy:   ['ข้อนี้ง่ายๆ นะคะ ลองดูเลย! 😊','เชื่อตัวเองเลยค่ะ! 🐧','ไม่ยากเลย ลุยเลย! 🎯'],
+  medium: ['คิดดีๆ นะคะ ไม่รีบ ✨','เอาใจช่วยอยู่นะคะ! 🐼','ลองคิดจากหลักการนะคะ 💡'],
+  hard:   ['ข้อนี้ท้าทายนะคะ ไม่เป็นไรถ้าไม่แน่ใจ 🌟','นี่คือข้อที่ทำให้เก่งขึ้นมากค่ะ 💪','ลองดูนะคะ เราเชียร์อยู่! 🐧💕']
+};
+const CORRECT_MSGS = ['เก่งมากเลย! 🎉','ถูกต้องเลยค่ะ! ✨','สุดยอดมาก! 🌟','ดีมากค่ะ! 💕','เยี่ยมเลย! 🏆'];
+const WRONG_MSGS   = ['ไม่เป็นไรเลยนะคะ! มาเรียนรู้ด้วยกัน 💕','ตอบผิดไม่ใช่เรื่องน่าอายค่ะ เราเรียนรู้จากมัน 🐧','ครั้งหน้าจะจำได้แน่นอน! ✨','ข้อนี้ยากนะคะ ไม่แปลกเลย 🐼'];
+
+// ─── UTILS ───────────────────────────────────────────────────
+const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+const save = () => localStorage.setItem('ptt_nunn_v2', JSON.stringify(S));
+function load() {
+  try { const d = localStorage.getItem('ptt_nunn_v2'); if(d) Object.assign(S, JSON.parse(d)); } catch(e){}
+}
+const qs = id => document.getElementById(id);
+
+// ─── PARTICLES ───────────────────────────────────────────────
+function initParticles() {
+  const c = qs('particles');
+  const cols = ['rgba(255,159,67,.4)','rgba(72,219,251,.3)','rgba(162,155,254,.3)','rgba(253,203,110,.35)'];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const sz = 2 + Math.random() * 4;
+    p.style.cssText = `width:${sz}px;height:${sz}px;background:${rand(cols)};left:${Math.random()*100}%;animation-duration:${9+Math.random()*13}s;animation-delay:${Math.random()*10}s`;
+    c.appendChild(p);
+  }
+}
+
+// ─── SPLASH → APP ─────────────────────────────────────────────
+function startApp() {
+  const today = new Date().toDateString();
+  const last  = localStorage.getItem('ptt_last_visit');
+  const yesterday = new Date(Date.now()-86400000).toDateString();
+  if (last === yesterday) S.streak++;
+  else if (last !== today) S.streak = 1;
+  localStorage.setItem('ptt_last_visit', today);
+  save();
+
+  const splash = qs('splash-screen');
+  splash.style.transition = 'opacity .45s ease, transform .45s ease';
+  splash.style.opacity = '0'; splash.style.transform = 'scale(1.03)';
+  setTimeout(() => {
+    splash.style.display = 'none';
+    qs('main-app').classList.remove('hidden');
+    updateNav(); renderHome(); showScreen('home');
+  }, 450);
+}
+
+// ─── NAV & XP ─────────────────────────────────────────────────
+function updateNav() {
+  const lv = Math.min(Math.floor(S.xp / XP_PER_LEVEL) + 1, LEVELS.length);
+  S.level = lv;
+  qs('nav-xp-val').textContent = S.xp;
+  qs('nav-lv').textContent = `Lv.${lv} ${LEVELS[lv-1].icon}`;
+  qs('streak-val').textContent = S.streak;
+  const pct = (S.xp % XP_PER_LEVEL) / XP_PER_LEVEL * 100;
+  qs('xp-fill').style.width = pct + '%';
+  qs('xp-num').textContent = `${S.xp % XP_PER_LEVEL} / ${XP_PER_LEVEL} XP`;
+}
+
+function awardXP(n) {
+  S.xp += n; save(); updateNav();
+  const t = qs('xp-toast');
+  t.textContent = `+${n} XP! ⭐`;
+  t.classList.remove('hidden');
+  t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+  setTimeout(() => t.classList.add('hidden'), 2000);
+  checkBadges();
+}
+
+function checkBadges() {
+  ALL_BADGES.forEach(b => {
+    if (!S.badges.includes(b.id) && b.cond(S)) { S.badges.push(b.id); save(); }
+  });
+  renderBadges();
+}
+
+// ─── SCREEN ROUTING ───────────────────────────────────────────
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active'); s.classList.add('hidden');
+  });
+  const el = qs('screen-' + name);
+  if (el) { el.classList.remove('hidden'); el.classList.add('active'); window.scrollTo(0,0); }
+}
+
+function nav(to) {
+  if (to === 'home') { renderHome(); showScreen('home'); return; }
+  showScreen(to);
+  const loaders = {
+    'plant-overview':    loadPlantOverview,
+    'chemistry-basics':  loadChemistryBasics,
+    'engineering-basics': loadEngineeringBasics,
+    'quiz-mode':         loadQuizMode,
+    'internship-life':   loadInternshipLife,
+    'life-safety':       loadLifeSafety
+  };
+  if (loaders[to]) loaders[to]();
+}
+
+// ─── HOME ──────────────────────────────────────────────────────
+function renderHome() {
+  const hr = new Date().getHours();
+  const gr = hr<12 ? 'อรุณสวัสดิ์ค่ะ นุ่นน! 🌅' : hr<17 ? 'สวัสดีตอนบ่ายค่ะ นุ่นน! ☀️' : 'สวัสดีตอนเย็นค่ะ นุ่นน! 🌙';
+  qs('hero-greeting').textContent = gr;
+  // Pick Gwinn pose based on time
+  const poses = ['assets/mascot_gwinn.png','assets/mascot_gwinn_wave.png','assets/mascot_gwinn_think.png','assets/mascot_gwinn_excited.png','assets/mascot_gwinn_sleepy.png'];
+  const encImg = qs('enc-img');
+  if (encImg) encImg.src = hr < 7 || hr >= 22 ? 'assets/mascot_gwinn_sleepy.png' : poses[Math.floor(Math.random() * poses.length)];
+  qs('enc-msg').textContent = rand(ENCOURAGEMENTS);
+  checkBadges();
+}
+
+function toggleCrew() {
+  const card = document.querySelector('.crew-card');
+  if (card) card.classList.toggle('open');
+}
+
+function renderBadges() {
+  const row = qs('badges-row'); if (!row) return;
+  row.innerHTML = '';
+  ALL_BADGES.forEach(b => {
+    const earned = S.badges.includes(b.id);
+    const d = document.createElement('div');
+    d.className = 'badge-chip ' + (earned ? 'earned' : 'locked');
+    d.innerHTML = `<div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div>`;
+    row.appendChild(d);
+  });
+}
+
+// ─── PLANT OVERVIEW ───────────────────────────────────────────
+async function loadPlantOverview() {
+  const cont = qs('content-plant-overview');
+  cont.innerHTML = '<div class="content-wrap">' + loadingHTML() + '</div>';
+
+  let proc, exps;
+  try {
+    [proc, exps] = await Promise.all([
+      fetch('./knowledge/processes.json').then(r=>r.json()),
+      fetch('./knowledge/real_experiences.json').then(r=>r.json())
+    ]);
+  } catch(e) { cont.innerHTML = errHTML(); return; }
+
+  let html = '<div class="content-wrap">';
+
+  // Flow diagram
+  html += `<div class="flow-diagram">
+    <div class="flow-title">🏭 เส้นทางก๊าซ — จากอ่าวไทย สู่ผลิตภัณฑ์</div>
+    <div class="flow-steps">
+      <span class="flow-step">🌊 ก๊าซอ่าวไทย</span><span class="flow-arr">→</span>
+      <span class="flow-step">🧹 Pre-treatment</span><span class="flow-arr">→</span>
+      <span class="flow-step">❄️ NGL Recovery</span><span class="flow-arr">→</span>
+      <span class="flow-step">Demethanizer</span><span class="flow-arr">→</span>
+      <span class="flow-step">Deethanizer</span><span class="flow-arr">→</span>
+      <span class="flow-step">Depropanizer</span><span class="flow-arr">→</span>
+      <span class="flow-step">Debutanizer</span><span class="flow-arr">→</span>
+      <span class="flow-step">📦 ผลิตภัณฑ์</span>
+    </div>
+  </div>`;
+
+  // Accordion sections from processes.json
+  proc.topics.forEach((t,i) => {
+    let body = `<div class="info-body-inner"><p class="info-desc">${t.content_th}</p>`;
+    if(t.units) t.units.forEach(u => {
+      body += `<div class="unit-card"><div class="unit-name">${u.name_th}</div><div class="unit-name-sub">${u.name_en}</div>
+        <div class="unit-purpose">${u.purpose_th}</div><span class="unit-cond">⚙️ ${u.operating_condition}</span></div>`;
+    });
+    if(t.columns) {
+      body += '<div class="flow-steps" style="margin:.6rem 0">';
+      t.columns.forEach((c,ci) => { body += `<span class="flow-step">${c.name_en}</span>${ci<t.columns.length-1?'<span class="flow-arr">→</span>':''}`; });
+      body += '</div>';
+      t.columns.forEach(c => {
+        body += `<div class="unit-card"><div class="unit-name">${c.name_th}</div><div class="unit-name-sub">${c.name_en}</div>
+          <div class="unit-purpose">⬆️ Top: ${c.overhead_product}</div>
+          <div class="unit-purpose">⬇️ Bottom: ${c.bottom_product}</div>
+          <span class="unit-cond">⚙️ ${c.operating_condition}</span></div>`;
+      });
+    }
+    if(t.key_facts) { body += '<ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem">'; t.key_facts.forEach(f => { body += `<li style="font-size:.83rem;color:var(--text2)">✅ ${f}</li>`; }); body += '</ul>'; }
+    body += '</div>';
+    html += `<div class="info-card${i===0?' open':''}" onclick="toggleCard(this)">
+      <div class="info-card-hdr"><div class="info-card-hdr-left"><div class="info-title">${t.title_th}</div><div class="info-en">${t.title_en}</div></div>
+      <div class="info-chevron">▼</div></div>
+      <div class="info-body">${body}</div></div>`;
+  });
+
+  // Real experiences
+  html += `<div class="section-label" style="margin-top:.25rem">💬 เสียงจากคนที่เคยไปจริงๆ</div>`;
+  html += `<p style="font-size:.75rem;color:var(--text3);margin-bottom:.6rem;font-family:'Outfit',sans-serif">ที่มา: ${exps.source_note}</p>`;
+  exps.experiences.forEach(e => {
+    html += `<div class="exp-card">
+      <div class="exp-quote">${e.quote_th}</div>
+      <div class="exp-tip">💡 ${e.tip_th}</div>
+      <div class="exp-source">📌 <a href="${e.source_url}" target="_blank" rel="noopener">${e.source}</a></div>
+    </div>`;
+  });
+
+  html += '</div>';
+  cont.innerHTML = html;
+  if(S.xp < 30) awardXP(30);
+  if(!S.badges.includes('plant_pro')) { S.badges.push('plant_pro'); save(); checkBadges(); }
+}
+
+// ─── CHEMISTRY BASICS ─────────────────────────────────────────
+function loadChemistryBasics() {
+  const cont = qs('content-chemistry-basics');
+  let html = '<div class="content-wrap">';
+
+  // Boiling points
+  html += accordion('⚗️ จุดเดือดไฮโดรคาร์บอน — หัวใจของการกลั่นแยก', 'Boiling Points — Key to Distillation', `
+    <p class="info-desc">การกลั่นแยกอาศัยความแตกต่างของ<strong>จุดเดือด</strong> — สารที่จุดเดือดต่ำกว่าจะระเหยขึ้นด้านบนก่อน ส่วนสารที่หนักกว่าจะอยู่ด้านล่าง</p>
+    <table class="vocab-table">
+      <tr><th>สาร</th><th>สูตร</th><th>จุดเดือด (°C)</th><th>ใช้ทำอะไร</th></tr>
+      <tr><td class="vocab-th">มีเทน</td><td class="vocab-en">CH₄</td><td class="vocab-en">-161</td><td class="vocab-note">ก๊าซขาย / ปั่นไฟ</td></tr>
+      <tr><td class="vocab-th">อีเทน</td><td class="vocab-en">C₂H₆</td><td class="vocab-en">-89</td><td class="vocab-note">ป้อน Ethylene cracker</td></tr>
+      <tr><td class="vocab-th">โพรเพน</td><td class="vocab-en">C₃H₈</td><td class="vocab-en">-42</td><td class="vocab-note">LPG, ปิโตรเคมี</td></tr>
+      <tr><td class="vocab-th">บิวเทน</td><td class="vocab-en">C₄H₁₀</td><td class="vocab-en">-1</td><td class="vocab-note">LPG blending</td></tr>
+      <tr><td class="vocab-th">เพนเทน+</td><td class="vocab-en">C₅+</td><td class="vocab-en">36+</td><td class="vocab-note">Natural Gasoline</td></tr>
+    </table>
+  `, true);
+
+  // Phase & VLE
+  html += accordion('🧪 VLE & สมดุลเฟส (เรื่องที่ต้องรู้)', 'VLE & Phase Equilibrium', `
+    <p class="info-desc">VLE = Vapor-Liquid Equilibrium คือสมดุลระหว่างเฟสก๊าซ-ของเหลว ซึ่งเป็นพื้นฐานของการกลั่นทุกชนิด</p>
+    <div class="unit-card">
+      <div class="unit-name">กฎที่ต้องจำ 💡</div>
+      <div class="unit-purpose">• อุณหภูมิ↑ → ของเหลวกลายเป็นไอมากขึ้น</div>
+      <div class="unit-purpose">• ความดัน↑ → ของเหลวต้องการอุณหภูมิสูงขึ้นในการเดือด</div>
+      <div class="unit-purpose">• ส่วนผสมหลายองค์ประกอบ → แต่ละตัวเดือดต่างกัน แยกได้ด้วย Distillation</div>
+    </div>
+    <div class="unit-card" style="margin-top:.5rem">
+      <div class="unit-name">Raoult's Law (ที่เรียนในห้อง)</div>
+      <div class="unit-purpose">P_total = Σ (xᵢ × Pᵢ_sat) — ความดันรวมเท่ากับผลรวมของ mole fraction × vapor pressure แต่ละตัว</div>
+      <div class="unit-purpose" style="margin-top:.3rem">ในโรงงานจริง ใช้ Equation of State (Peng-Robinson, SRK) แทนเพราะแม่นยำกว่า</div>
+    </div>
+  `);
+
+  // Heat transfer
+  html += accordion('🔥 การถ่ายเทความร้อน — สิ่งที่เห็นในโรงงานทุกวัน', 'Heat Transfer — What You See Daily', `
+    <p class="info-desc">โรงแยกก๊าซเต็มไปด้วยอุปกรณ์ถ่ายเทความร้อน</p>
+    <table class="vocab-table">
+      <tr><th>อุปกรณ์</th><th>ชื่อไทยในโรงงาน</th><th>หน้าที่</th></tr>
+      <tr><td class="vocab-en">Heat Exchanger</td><td class="vocab-th">ฮีทเอ็กซ์เชนเจอร์ / เครื่องแลกเปลี่ยนความร้อน</td><td class="vocab-note">ถ่ายความร้อนระหว่างสองกระแสไหล</td></tr>
+      <tr><td class="vocab-en">Reboiler</td><td class="vocab-th">รีบอยเลอร์</td><td class="vocab-note">ให้ความร้อนที่ก้นคอลัมน์ ทำให้ไอขึ้น</td></tr>
+      <tr><td class="vocab-en">Condenser</td><td class="vocab-th">คอนเดนเซอร์</td><td class="vocab-note">ระบายความร้อน ทำให้ไอกลั่นตัวที่ยอดคอลัมน์</td></tr>
+      <tr><td class="vocab-en">Air Cooler</td><td class="vocab-th">แอร์คูลเลอร์</td><td class="vocab-note">ระบายความร้อนด้วยอากาศ (เห็นพัดลมใหญ่)</td></tr>
+    </table>
+  `);
+
+  // Thai plant vocabulary
+  html += `<div class="section-label">🗣️ คำศัพท์ภาษาพี่พนักงาน — คำที่ได้ยินจริงในโรงงาน</div>`;
+  html += `<p style="font-size:.8rem;color:var(--text2);margin-bottom:.75rem;line-height:1.6">พี่พนักงานระดับปฏิบัติการในโรงงานไทยมีศัพท์เฉพาะที่ไม่ได้สอนในห้องเรียน รู้ไว้จะช่วยให้เข้าใจการสื่อสารในโรงงานได้เร็วขึ้นมากค่ะ 💕</p>`;
+  html += `<div class="info-card open" onclick="toggleCard(this)">
+    <div class="info-card-hdr"><div class="info-card-hdr-left"><div class="info-title">🛠️ คำทับศัพท์ที่ใช้บ่อย</div><div class="info-en">Common Thai Plant Lingo</div></div><div class="info-chevron">▼</div></div>
+    <div class="info-body"><div class="info-body-inner">
+    <table class="vocab-table">
+      <tr><th>ที่พี่พูด</th><th>หมายถึง</th><th>ตัวอย่างประโยค</th></tr>
+      <tr><td class="vocab-th">เช็คพอยท์</td><td class="vocab-en">Checkpoint / ตรวจสอบ</td><td class="vocab-note">"ไปเช็คพอยท์ค่าความดันหน่อย"</td></tr>
+      <tr><td class="vocab-th">ทริป / ทริปเอาต์</td><td class="vocab-en">Trip / Shutdown อัตโนมัติ</td><td class="vocab-note">"คอมเพรสเซอร์มันทริปออกไปแล้ว"</td></tr>
+      <tr><td class="vocab-th">บายพาส</td><td class="vocab-en">Bypass valve เปิด</td><td class="vocab-note">"บายพาสตัวนี้ก่อนนะ"</td></tr>
+      <tr><td class="vocab-th">ฟลัชชิ่ง</td><td class="vocab-en">Flushing / ล้างท่อ</td><td class="vocab-note">"ต้องฟลัชชิ่งก่อนเปิดระบบ"</td></tr>
+      <tr><td class="vocab-th">บล็อควาล์ว</td><td class="vocab-en">Block valve / ปิดวาล์วหลัก</td><td class="vocab-note">"บล็อควาล์วก่อนซ่อม"</td></tr>
+      <tr><td class="vocab-th">เพรสเชอร์ดรอป</td><td class="vocab-en">Pressure drop</td><td class="vocab-note">"เพรสเชอร์ดรอปมากผิดปกติ"</td></tr>
+      <tr><td class="vocab-th">ออนสตรีม</td><td class="vocab-en">On-stream / เดินเครื่อง</td><td class="vocab-note">"ยูนิตนี้ออนสตรีมแล้ว"</td></tr>
+      <tr><td class="vocab-th">สแตนด์บาย</td><td class="vocab-en">Standby / สำรองพร้อมใช้</td><td class="vocab-note">"ปั๊มตัวสแตนด์บายพร้อมไหม"</td></tr>
+      <tr><td class="vocab-th">ลีก / รั่ว</td><td class="vocab-en">Leak</td><td class="vocab-note">"เห็นมีลีกที่ข้อต่อ"</td></tr>
+      <tr><td class="vocab-th">คอนโทรลรูม</td><td class="vocab-en">Control Room / DCS Room</td><td class="vocab-note">"ไปถามพี่ที่คอนโทรลรูมก่อน"</td></tr>
+      <tr><td class="vocab-th">OP</td><td class="vocab-en">Operator / พนักงานปฏิบัติการ</td><td class="vocab-note">"ถาม OP ประจำยูนิตก่อนนะ"</td></tr>
+      <tr><td class="vocab-th">ไลน์อัพ</td><td class="vocab-en">Line-up / จัดวาล์วก่อนเดินระบบ</td><td class="vocab-note">"ไลน์อัพให้เสร็จก่อนสตาร์ท"</td></tr>
+    </table>
+    </div></div></div>`;
+
+  html += accordion('📊 สมการที่ต้องจำ — ทบทวนก่อนไป', 'Key Equations to Remember', `
+    <p class="info-desc">สมการพื้นฐานที่อาจถูกถามหรือต้องใช้ระหว่างฝึกงาน</p>
+    <div class="unit-card"><div class="unit-name">Mass Balance (สมดุลมวล)</div><div class="unit-purpose">Input = Output + Accumulation<br>ใช้กับทุกระบบ — คอลัมน์, ถัง, เครือข่ายท่อ</div></div>
+    <div class="unit-card"><div class="unit-name">Energy Balance (สมดุลพลังงาน)</div><div class="unit-purpose">Q_in + W_in = Q_out + W_out + ΔH<br>ใช้คำนวณความร้อนที่ต้องการใน Reboiler / Condenser</div></div>
+    <div class="unit-card"><div class="unit-name">Ideal Gas Law</div><div class="unit-purpose">PV = nRT<br>P = ความดัน (Pa), V = ปริมาตร (m³), n = โมล, R = 8.314, T = อุณหภูมิ (K)</div></div>
+    <div class="unit-card"><div class="unit-name">Antoine Equation (จุดเดือด)</div><div class="unit-purpose">log₁₀(P_sat) = A - B/(C+T)<br>ใช้หา vapor pressure ของสารบริสุทธิ์ที่อุณหภูมิต่างๆ</div></div>
+  `);
+
+  html += '</div>';
+  cont.innerHTML = html;
+  if (S.xp < 60) awardXP(Math.max(0, 60 - S.xp));
+}
+
+// ─── QUIZ MODE ─────────────────────────────────────────────────
+async function loadQuizMode() {
+  const cont = qs('content-quiz-mode');
+  cont.innerHTML = '<div class="content-wrap">' + loadingHTML() + '</div>';
+  let data;
+  try { data = await fetch('./knowledge/quizzes.json').then(r=>r.json()); }
+  catch(e) { cont.innerHTML = errHTML(); return; }
+
+  let html = '<div class="content-wrap">';
+  html += `<div class="quiz-intro">
+    <div class="quiz-mascots-row">🐧🐼🐧</div>
+    <p class="quiz-intro-text">Quiz นี้<strong>ไม่หนัก ไม่กดดัน</strong>นะคะ!<br>ตอบผิดก็ไม่เป็นไร เราจะอธิบายให้ทุกข้อ<br>และได้ XP ทุกข้อแม้ตอบผิด 💕</p>
+    <button class="btn-quiz-go" onclick="startQuiz()">เริ่ม Quiz! 🎯</button>
+  </div>`;
+  html += '<div id="quiz-area"></div>';
+  html += '</div>';
+  cont.innerHTML = html;
+
+  // Store questions
+  S.quizState = { qs: [...data.quizzes], idx: 0, score: 0, xpEarned: 0 };
+}
+
+function startQuiz() {
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const area = qs('quiz-area'); if(!area) return;
+  const { qs: questions, idx } = S.quizState;
+  const total = questions.length;
+  const q = questions[idx];
+  const pct = idx/total*100;
+  const diffColors = {easy:'#1dd1a1',medium:'#fdcb6e',hard:'#fd79a8'};
+  const diffLabel  = {easy:'🟢 ง่าย',medium:'🟡 กลาง',hard:'🔴 ยาก'};
+  const hints = MASCOT_QUIZ_HINTS[q.difficulty]||MASCOT_QUIZ_HINTS.medium;
+
+  let opts = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((o,i) => {
+    opts += `<button class="q-opt" onclick="selectOpt(${i})" id="opt-${i}">
+      <span class="q-letter">${letters[i]}</span><span>${o}</span></button>`;
+  });
+
+  area.innerHTML = `
+    <div class="quiz-prog-bar"><div class="quiz-prog-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-counter">ข้อ ${idx+1} / ${total}</div>
+    <div class="q-card">
+      <div class="q-diff" style="color:${diffColors[q.difficulty]||'#8b949e'}">${diffLabel[q.difficulty]||''}</div>
+      <div class="q-mascot-comment">🐧 ${rand(hints)}</div>
+      <div class="q-text-th">${q.question_th}</div>
+      <div class="q-text-en">${q.question_en}</div>
+      <div class="q-options">${opts}</div>
+    </div>
+    <div id="q-feedback" class="q-feedback hidden"></div>`;
+}
+
+function selectOpt(sel) {
+  const { qs: questions, idx } = S.quizState;
+  const q = questions[idx];
+  document.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+
+  const correct = sel === q.correct;
+  const letters = ['A','B','C','D'];
+  document.querySelectorAll('.q-opt').forEach((b,i) => {
+    if(i === q.correct) b.classList.add('correct');
+    else if(i === sel && !correct) b.classList.add('wrong');
+    const ltr = b.querySelector('.q-letter');
+    if(i === q.correct) ltr.style.background='var(--green)';
+    else if(i === sel && !correct) ltr.style.background='var(--red)';
+  });
+
+  const xpGet = correct ? q.xp : Math.max(5, Math.floor(q.xp*0.1));
+  S.quizState.score += correct ? 1 : 0;
+  S.quizState.xpEarned += xpGet;
+  awardXP(xpGet);
+
+  const isLast = idx >= questions.length - 1;
+  const fb = qs('q-feedback');
+  fb.classList.remove('hidden');
+  fb.innerHTML = `
+    <div class="q-fb-icon">${correct ? '🎉' : '💙'}</div>
+    <div class="q-fb-mascot" style="display:flex;align-items:center;gap:.5rem;justify-content:center">
+      <img src="${correct ? 'assets/mascot_gwinn_excited.png' : 'assets/mascot_gwinn_think.png'}" style="width:40px;height:40px;object-fit:contain" alt=""/>
+      <span>${correct ? '🐧 '+rand(CORRECT_MSGS) : '🐧 '+rand(WRONG_MSGS)}</span>
+    </div>
+    <div class="q-fb-th">${q.explanation_th}</div>
+    <div class="q-fb-en">${q.explanation_en}</div>
+    <div class="q-fb-xp">${correct ? `+${xpGet} XP ได้รับแล้ว! ⭐` : `+${xpGet} XP (พยายามดีมากนะคะ 💕)`}</div>
+    <button class="btn-next" onclick="nextQ()">${isLast ? 'ดูผลลัพธ์ 🏆' : 'ข้อต่อไป →'}</button>`;
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function nextQ() {
+  S.quizState.idx++;
+  if(S.quizState.idx >= S.quizState.qs.length) { showResults(); return; }
+  renderQuestion();
+  qs('quiz-area').scrollIntoView({behavior:'smooth'});
+}
+
+function showResults() {
+  const { score, qs: questions, xpEarned } = S.quizState;
+  const total = questions.length;
+  const pct = Math.round(score/total*100);
+  S.completedQuizzes++; save();
+  if(!S.badges.includes('first_quiz')) { S.badges.push('first_quiz'); save(); }
+  checkBadges();
+
+  let msg = pct>=90 ? `สุดยอดมากเลยค่ะ นุ่นน! ${pct}% — พร้อมสำหรับการฝึกงานแน่นอน! 🏆`
+    : pct>=70 ? `ดีมากเลยค่ะ ${pct}%! ลองทบทวนข้อที่พลาดอีกนิดนะคะ 🌟`
+    : pct>=50 ? `${pct}% ผ่านแล้ว! ลองอ่านเนื้อหาเพิ่มแล้วกลับมาทำใหม่นะคะ 🐧`
+    : `${pct}% สำหรับรอบแรกเป็นเรื่องปกติมากค่ะ ไม่ต้องกังวล ลองอ่านเนื้อหาก่อนแล้วกลับมาใหม่นะคะ 💕`;
+
+  qs('quiz-area').innerHTML = `<div class="q-results">
+    <div class="q-results-icon">${pct>=70?'🎉':'💕'}</div>
+    <div class="q-results-title">เก่งมากเลยค่ะ นุ่นน!</div>
+    <div class="q-results-score">${score} / ${total}</div>
+    <div style="font-family:'Outfit',sans-serif;color:var(--green);font-weight:600;margin-bottom:.5rem">+${xpEarned} XP รวมในรอบนี้! ⭐</div>
+    <div class="q-results-msg">${msg}</div>
+    <div class="q-results-btns">
+      <button class="btn-retry" onclick="S.quizState.idx=0;S.quizState.score=0;S.quizState.xpEarned=0;renderQuestion()">ลองอีกครั้ง 🔄</button>
+      <button class="btn-go-home" onclick="nav('home')">กลับหน้าหลัก 🏠</button>
+    </div>
+  </div>`;
+}
+
+// ─── INTERNSHIP LIFE ───────────────────────────────────────────
+async function loadInternshipLife() {
+  const cont = qs('content-internship-life');
+  let data;
+  try { data = await fetch('./knowledge/safety_softskills.json').then(r=>r.json()); }
+  catch(e) { cont.innerHTML = errHTML(); return; }
+
+  let html = '<div class="content-wrap">';
+
+  // Mascot intro
+  html += `<div style="background:linear-gradient(135deg,rgba(162,155,254,.1),rgba(255,159,67,.07));border:1px solid rgba(162,155,254,.2);border-radius:24px;padding:1.5rem;text-align:center">
+    <div style="font-size:2rem;margin-bottom:.5rem">🐧🐼🐧</div>
+    <p style="color:var(--text2);font-size:.88rem;line-height:1.75">หน้านี้ไม่ใช่แค่ความรู้ในตำรานะคะ<br>แต่เป็นเรื่องของ <strong style="color:var(--purple)">ใจ</strong> และ <strong style="color:var(--warm)">การวางตัว</strong><br>นุ่นนจะไม่อยู่คนเดียว เราอยู่ด้วยตลอดค่ะ 💕</p>
+  </div>`;
+
+  data.topics.forEach(topic => {
+    let body = `<div class="info-body-inner"><p class="info-desc">${topic.content_th}</p>`;
+    if(topic.key_rules) {
+      body += '<ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem">';
+      topic.key_rules.forEach(r => { body += `<li style="font-size:.84rem;color:var(--text2);display:flex;gap:.5rem;align-items:flex-start"><span>✅</span><span>${r}</span></li>`; });
+      body += '</ul>';
+    }
+    if(topic.permit_types) {
+      body += '<div style="display:flex;flex-direction:column;gap:.45rem;margin-top:.5rem">';
+      topic.permit_types.forEach(p => {
+        body += `<div style="display:flex;gap:.6rem;align-items:flex-start;font-size:.84rem"><span style="font-family:\'Outfit\',sans-serif;font-size:.7rem;font-weight:700;background:rgba(255,159,67,.1);color:var(--warm);padding:2px 8px;border-radius:4px;white-space:nowrap">${p.type}</span><span style="color:var(--text2)">${p.use_th}</span></div>`;
+      });
+      body += '</div>';
+    }
+    if(topic.tips) topic.tips.forEach(t => {
+      body += `<div class="tip-block"><div class="tip-block-title">✨ ${t.title_th}</div><div class="tip-block-detail">${t.detail_th}</div>
+        <div class="tip-block-detail" style="font-family:\'Outfit\',sans-serif;font-size:.73rem;color:var(--text3);margin-top:3px">${t.detail_en}</div></div>`;
+    });
+    if(topic.scenarios) topic.scenarios.forEach(sc => {
+      body += `<div class="scenario-blk">
+        <div class="scenario-label-tag">Scenario</div>
+        <div class="scenario-sit">📌 ${sc.situation_th}</div>
+        <div class="resp-row"><span class="resp-tag bad">❌ หลีกเลี่ยง</span><span class="resp-text">${sc.bad_response_th}</span></div>
+        <div class="resp-row"><span class="resp-tag good">✅ แนะนำ</span><span class="resp-text">"${sc.good_response_th}"</span></div>
+      </div>`;
+    });
+    body += '</div>';
+    html += `<div class="info-card" onclick="toggleCard(this)">
+      <div class="info-card-hdr"><div class="info-card-hdr-left">
+        <div class="info-title">${topic.title_th}</div><div class="info-en">${topic.title_en}</div>
+      </div><div class="info-chevron">▼</div></div>
+      <div class="info-body">${body}</div></div>`;
+  });
+
+  html += '</div>';
+  cont.innerHTML = html;
+  if(!S.badges.includes('safety_read')) { S.badges.push('safety_read'); save(); checkBadges(); }
+}
+
+// ─── LIFE SAFETY ───────────────────────────────────────────────
+async function loadLifeSafety() {
+  const cont = qs('content-life-safety');
+  let data;
+  try { data = await fetch('./knowledge/life_safety.json').then(r=>r.json()); }
+  catch(e) { cont.innerHTML = errHTML(); return; }
+
+  let html = '<div class="content-wrap">';
+  html += `<div class="safety-intro">
+    <div class="safety-intro-mascot">🐧💕🐼</div>
+    <p class="safety-intro-text">${data.intro_th}</p>
+  </div>`;
+
+  // Emergency numbers
+  html += '<div class="section-label">📞 เบอร์ฉุกเฉิน — บันทึกไว้ในโทรศัพท์เลยนะคะ</div>';
+  html += '<div class="sos-grid">';
+  data.emergency_numbers.forEach(e => {
+    html += `<div class="sos-item"><div class="sos-icon">${e.icon}</div><div class="sos-name">${e.name}</div><div class="sos-num">${e.number}</div></div>`;
+  });
+  html += '</div>';
+
+  // Threat categories
+  html += '<div class="section-label" style="margin-top:1rem">🛡️ สถานการณ์ที่ควรรู้วิธีรับมือ</div>';
+  const riskMap = {'medium':'medium','high_for_nunn':'high','low_but_important':'low','low_long_term':'low','wisdom':'wisdom'};
+  const riskLabel = {'medium':'⚠️ ควรระวัง','high_for_nunn':'❗ ระวังเป็นพิเศษ (สำหรับนุ่นน)','low_but_important':'💡 รู้ไว้ดีกว่า','low_long_term':'📋 ระยะยาว','wisdom':'🧠 ทักษะสำคัญ'};
+
+  data.threat_categories.forEach(cat => {
+    const rl = riskMap[cat.risk_level]||'medium';
+    const rlabel = riskLabel[cat.risk_level]||'';
+    let body = '';
+    if(cat.personal_note_th) body += `<div class="personal-note">💕 ${cat.personal_note_th}</div>`;
+    if(cat.context_th) body += `<div class="threat-context">${cat.context_th}`;
+    if(cat.source_url) body += ` <span class="threat-source">(<a href="${cat.source_url}" target="_blank" rel="noopener">ที่มา</a>)</span>`;
+    body += '</div>';
+    body += '<div class="threat-tips-list">';
+    cat.tips.forEach(t => {
+      body += `<div class="threat-tip"><div class="threat-tip-icon">${t.icon}</div><div class="threat-tip-text">${t.th}</div></div>`;
+    });
+    body += '</div>';
+
+    html += `<div class="threat-card" onclick="toggleThreat(this)">
+      <div class="threat-hdr">
+        <div class="threat-left">
+          <div class="threat-icon">${cat.icon}</div>
+          <div><div class="threat-title">${cat.title_th}</div><div class="threat-en">${cat.title_en}</div></div>
+        </div>
+        <div class="risk-badge ${rl}">${rlabel}</div>
+      </div>
+      <div class="threat-body"><div class="threat-body-inner">${body}</div></div>
+    </div>`;
+  });
+
+  html += '</div>';
+  cont.innerHTML = html;
+  if(!S.badges.includes('safety_read')) { S.badges.push('safety_read'); save(); checkBadges(); }
+}
+
+// ─── ENGINEERING BASICS ───────────────────────────────────────
+async function loadEngineeringBasics() {
+  const cont = qs('content-engineering-basics');
+  cont.innerHTML = '<div class="content-wrap">' + loadingHTML() + '</div>';
+
+  let data;
+  try {
+    data = await fetch('./knowledge/engineering_basics.json').then(r=>r.json());
+  } catch(e) { cont.innerHTML = errHTML(); return; }
+
+  let html = '<div class="content-wrap">';
+
+  // Welcome mascot header with Gwinn
+  html += `<div style="background:linear-gradient(135deg,rgba(72,219,251,.1),rgba(255,159,67,.07));border:1px solid rgba(72,219,251,.25);border-radius:24px;padding:1.5rem;text-align:center;position:relative;overflow:hidden">
+    <div style="display:flex;justify-content:center;margin-bottom:.5rem">
+      <img src="assets/mascot_gwinn.png" style="width:90px;height:90px;object-fit:contain;animation:bob-a 2.8s ease-in-out infinite;filter:drop-shadow(0 6px 12px rgba(72,219,251,.25))" alt="พี่กวิ้น"/>
+    </div>
+    <div style="font-weight:700;color:var(--teal);margin-bottom:.4rem">พี่กวิ้น (วิศวกรผู้เชี่ยวชาญ) มาแว้วว! 🐧🔧</div>
+    <p style="color:var(--text);font-size:.88rem;line-height:1.7;margin-bottom:0">${data.intro_th}</p>
+    <p style="font-family:'Outfit',sans-serif;color:var(--text2);font-size:.75rem;margin-top:4px">${data.intro_en}</p>
+  </div>`;
+
+  // Render topics
+  data.topics.forEach(t => {
+    let body = `<div class="info-body-inner">`;
+    body += `<p class="info-desc" style="font-weight:500;color:var(--text)">${t.content_th}</p>`;
+
+    if (t.key_points) {
+      body += `<ul style="list-style:none;display:flex;flex-direction:column;gap:.45rem;margin-bottom:.75rem">`;
+      t.key_points.forEach(kp => {
+        body += `<li style="font-size:.85rem;color:var(--text2);line-height:1.6">${kp}</li>`;
+      });
+      body += `</ul>`;
+    }
+
+    if (t.tables) {
+      t.tables.forEach(table => {
+        body += `<table class="vocab-table" style="margin-bottom:.75rem">`;
+        body += `<tr>`;
+        table.header.forEach(h => {
+          body += `<th style="color:var(--teal);font-weight:700">${h}</th>`;
+        });
+        body += `</tr>`;
+        table.rows.forEach(row => {
+          body += `<tr>`;
+          row.forEach((cell, idx) => {
+            if (idx % 2 === 0) {
+              body += `<td class="vocab-en" style="font-weight:600">${cell}</td>`;
+            } else {
+              body += `<td class="vocab-note">${cell}</td>`;
+            }
+          });
+          body += `</tr>`;
+        });
+        body += `</table>`;
+      });
+    }
+
+    if (t.examples) {
+      body += `<div class="unit-card" style="background:rgba(72,219,251,.04);border-color:rgba(72,219,251,.15)">`;
+      body += `<div class="unit-name" style="color:var(--teal);font-size:.85rem;margin-bottom:.3rem">💡 ตัวอย่างการอ่าน Tag</div>`;
+      t.examples.forEach(ex => {
+        body += `<div style="font-size:.82rem;color:var(--text2);margin-bottom:2px">📌 <strong>${ex.split(' = ')[0]}</strong> = ${ex.split(' = ')[1]}</div>`;
+      });
+      body += `</div>`;
+    }
+
+    if (t.expert_note) {
+      body += `<div class="enc-card" style="margin-top:.75rem;padding:.75rem 1rem;background:rgba(255,159,67,.05);border-color:rgba(255,159,67,.15)">
+        <img src="assets/mascot_gwinn.png" style="width:36px;height:36px;object-fit:contain" alt=""/>
+        <div class="enc-msg" style="color:var(--warm);font-size:.82rem;line-height:1.5">${t.expert_note}</div>
+      </div>`;
+    }
+
+    body += `</div>`;
+
+    html += `<div class="info-card" onclick="toggleCard(this)">
+      <div class="info-card-hdr">
+        <div class="info-card-hdr-left">
+          <div class="info-title">${t.title_th}</div>
+          <div class="info-en">${t.title_en}</div>
+        </div>
+        <div class="info-chevron">▼</div>
+      </div>
+      <div class="info-body">${body}</div>
+    </div>`;
+  });
+
+  html += '</div>';
+  cont.innerHTML = html;
+  
+  // Award XP for reading
+  awardXP(40);
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────
+function toggleCard(el) { el.classList.toggle('open'); }
+function toggleThreat(el) { el.classList.toggle('open'); }
+function accordion(titleTh, titleEn, bodyHTML, open=false) {
+  return `<div class="info-card${open?' open':''}" onclick="toggleCard(this)">
+    <div class="info-card-hdr"><div class="info-card-hdr-left">
+      <div class="info-title">${titleTh}</div><div class="info-en">${titleEn}</div>
+    </div><div class="info-chevron">▼</div></div>
+    <div class="info-body"><div class="info-body-inner">${bodyHTML}</div></div>
+  </div>`;
+}
+function loadingHTML() { return '<p style="text-align:center;color:var(--text3);padding:3rem;font-family:\'Outfit\',sans-serif">กำลังโหลด...</p>'; }
+function errHTML() { return '<p style="color:var(--red);padding:1rem;font-size:.85rem">โหลดข้อมูลไม่ได้ กรุณาตรวจสอบว่า server รันอยู่นะคะ</p>'; }
+
+// ─── INIT ─────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  initParticles();
+  load();
+  updateNav && updateNav();
+});

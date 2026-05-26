@@ -1,0 +1,72 @@
+{
+  "module": "real_experiences",
+  "title_th": "เสียงจากคนที่เคยอยู่ที่นั่น 💬",
+  "title_en": "Real Experiences from PTT Interns",
+  "source_note": "รวบรวมจาก Pantip, Lemon8, และแหล่งข้อมูลวิศวกรรม",
+  "experiences": [
+    {
+      "id": "exp1",
+      "quote_th": "พี่ๆ ที่โรงงานใจดีมากเลยนะ ถ้าเราตั้งใจและกล้าถาม เขาพร้อมสอนหมดเลย ไม่ต้องกลัว",
+      "source": "Lemon8 #ฝึกงานปตท",
+      "source_url": "https://www.lemon8-app.com/search/%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B8%95%E0%B8%97",
+      "tip_th": "ความกระตือรือร้นและกล้าถามคือ key สำคัญมาก",
+      "category": "mentor"
+    },
+    {
+      "id": "exp2",
+      "quote_th": "มีอาหารให้กินในโรงงานนะ food court ดีมาก น้ำดื่มฟรีตลอด แล้วก็มี orientation ให้ทำความรู้จักเพื่อนก่อน ไม่โยนเข้าไปเลย",
+      "source": "Lemon8 #PTTInternship",
+      "source_url": "https://www.lemon8-app.com/search/PTTInternship",
+      "tip_th": "มีระบบรองรับนักศึกษาฝึกงานดีมาก ไม่ได้ถูกทิ้งไว้คนเดียว",
+      "category": "daily_life"
+    },
+    {
+      "id": "exp3",
+      "quote_th": "ต้องแต่งชุดนักศึกษาตลอดนะ เตรียมไปหลายๆ ชุด เพราะอากาศระยองร้อนมาก และต้องใส่รองเท้าหัวเหล็ก (Safety Shoes) ทุกครั้งที่เข้าแพลนต์",
+      "source": "Pantip กระทู้ฝึกงาน ปตท.",
+      "source_url": "https://pantip.com/tag/%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%A9%E0%B8%B1%E0%B8%97_%E0%B8%9B%E0%B8%95%E0%B8%97._%E0%B8%88%E0%B8%B3%E0%B8%81%E0%B8%B1%E0%B8%94_(%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%8A%E0%B8%99)",
+      "tip_th": "ชุดนักศึกษา + รองเท้าเซฟตี้ คือ uniform ประจำวัน",
+      "category": "daily_life"
+    },
+    {
+      "id": "exp4",
+      "quote_th": "ความปลอดภัยเคร่งมากจริงๆ ก่อนเข้าโรงงานต้องผ่าน safety induction ก่อน ได้บัตรผ่านแล้วถึงเข้าได้ ทุกอย่างมีระบบชัดเจน",
+      "source": "Pantip กระทู้ฝึกงาน ปตท.",
+      "source_url": "https://pantip.com/tag/%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%9B%E0%B8%A5%E0%B8%AD%E0%B8%94%E0%B8%A0%E0%B8%B1%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B3%E0%B8%87%E0%B8%B2%E0%B8%99",
+      "tip_th": "อย่ากังวล ทุกอย่างมีขั้นตอนชัดเจน ทำตามก็ปลอดภัย",
+      "category": "safety"
+    },
+    {
+      "id": "exp8_new",
+      "quote_th": "การอ่านแบบ P&ID สำคัญมากในโรงงานจริง ต้องฝึกไล่สาย (Flow Tracing) ให้แม่น และจำสัญลักษณ์ ISA ให้ได้ พี่ๆ ชอบถามให้ลองไล่แบบให้ดู",
+      "source": "วิศวกรโรงงาน (Blockdit)",
+      "source_url": "https://www.blockdit.com/posts/5f9b9f71c4f52d0cbf0d8c7c",
+      "tip_th": "P&ID คือภาษาของวิศวกรโรงงาน ท่องสัญลักษณ์เบื้องต้นไปก่อนจะช่วยได้เยอะมาก",
+      "category": "engineering"
+    },
+    {
+      "id": "exp9_new",
+      "quote_th": "ในโรงงานจริง P&ID คือเอกสารที่ต้องอัปเดตให้ตรงกับหน้างาน (As-built) บางครั้งแบบกับของจริงอาจมีจุดเล็กๆ ที่ไม่ตรงกัน ถ้าเห็นต้องรีบถามพี่เลี้ยง",
+      "source": "Thai Engineering Forums",
+      "source_url": "https://www.dekchangwad.com/",
+      "tip_th": "อย่าเชื่อกระดาษ 100% ต้องเดินดูหน้างานจริงควบคู่ไปด้วยเสมอ",
+      "category": "engineering"
+    },
+    {
+      "id": "exp6",
+      "quote_th": "จดโน้ตเยอะๆ นะ เพราะข้อมูลเยอะมาก ถ้าไม่จดจะลืม พี่เขาก็ไม่รังเกียจที่จะถามซ้ำ แต่ถ้าจดไว้จะดูว่าเราตั้งใจ",
+      "source": "Pantip กระทู้ฝึกงานวิศวะ",
+      "source_url": "https://pantip.com/tag/%E0%B8%A7%E0%B8%B4%E0%B8%A8%E0%B8%A7%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C",
+      "tip_th": "สมุดจดโน้ตคือ เพื่อนที่ดีที่สุดของนักศึกษาฝึกงาน",
+      "category": "tips"
+    },
+    {
+      "id": "exp7",
+      "quote_th": "อย่าเครียดเกินไปนะ บรรยากาศไม่ได้น่ากลัวอย่างที่คิด พี่ๆ เขาเข้าใจว่าเราเป็นนักศึกษา ไม่ได้คาดหวังว่าจะรู้ทุกอย่าง",
+      "source": "Lemon8 #ฝึกงานปตท",
+      "source_url": "https://www.lemon8-app.com/search/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B8%B2%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99",
+      "tip_th": "ไม่มีใครคาดหวังให้นักศึกษารู้ทุกอย่าง — แค่ตั้งใจเรียนรู้ก็พอ",
+      "category": "mindset"
+    }
+  ]
+}

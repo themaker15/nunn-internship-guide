@@ -1,0 +1,66 @@
+{
+  "intro_th": "ในโรงงานจริง แบบแปลนคือสิ่งสำคัญที่สุด น้องกวิ้น (วิศวกรผู้เชี่ยวชาญ) จะมาช่วยอธิบายความแตกต่างระหว่าง PFD และ P&ID ให้ฟังกันค่ะ! 🐧🔧",
+  "intro_en": "In a real plant, diagrams are everything. Gwinn will help explain PFD and P&ID!",
+  "topics": [
+    {
+      "id": "pfd_basics",
+      "title_th": "PFD (Process Flow Diagram) — ภาพรวมกระบวนการ",
+      "title_en": "PFD: The Big Picture",
+      "content_th": "PFD คือแผนภาพที่แสดง 'ภาพรวม' ของกระบวนการทั้งหมด เหมาะสำหรับการดูว่าสารไหลจากไหนไปไหน",
+      "key_points": [
+        "✅ แสดงอุปกรณ์หลัก (Major Equipment) เช่น หอกลั่น, ถัง, ปั๊ม, เครื่องแลกเปลี่ยนความร้อน",
+        "✅ แสดงเส้นทางการไหลหลัก (Main Process Flow)",
+        "✅ แสดงสภาวะการทำงานพื้นฐาน (Operating Conditions) เช่น อุณหภูมิ ความดัน อัตราการไหล",
+        "❌ ไม่แสดงรายละเอียดท่อย่อย วาล์วเล็กๆ หรือเครื่องมือวัดทั้งหมด"
+      ],
+      "expert_note": "กวิ้นบอกเลยว่า: PFD เหมือนแผนที่ประเทศ ดูให้รู้ว่าเมืองไหนอยู่ตรงไหน!"
+    },
+    {
+      "id": "pid_basics",
+      "title_th": "P&ID (Piping & Instrumentation Diagram) — พิมพ์เขียวรายละเอียด",
+      "title_en": "P&ID: The Detailed Blueprint",
+      "content_th": "P&ID คือแบบแปลนที่ละเอียดที่สุด เป็นหัวใจสำคัญของวิศวกรและ Operator ทุกคน ใช้ทั้งตอนสร้าง ซ่อมบำรุง และวิเคราะห์ความปลอดภัย (HAZOP)",
+      "key_points": [
+        "✅ แสดงอุปกรณ์ทั้งหมดพร้อม Tag Number ชัดเจน (เช่น V-101, P-102A/B)",
+        "✅ แสดงรายละเอียดท่อ (Piping Details) เช่น ขนาดท่อ วัสดุ และฉนวน (Insulation)",
+        "✅ แสดงเครื่องมือวัดทั้งหมด (Instruments) และวงจรควบคุม (Control Loops)",
+        "✅ แสดงวาล์วนิรภัย (PSV) และจุดระบาย (Vent/Drain)"
+      ],
+      "expert_note": "กวิ้นบอกเลยว่า: P&ID เหมือนแผนผังซอยบ้าน บอกละเอียดทุกป้ายจราจรและทุกก๊อกน้ำ!"
+    },
+    {
+      "id": "isa_symbols",
+      "title_th": "สัญลักษณ์เครื่องมือวัด (ISA Symbols)",
+      "title_en": "Instrumentation Symbols",
+      "content_th": "การอ่าน P&ID ต้องรู้จักตัวอักษรย่อพื้นฐาน (Tag Letters) ที่พบบ่อยในโรงงาน",
+      "tables": [
+        {
+          "header": ["ตัวอักษรแรก (ตัวแปร)", "ความหมาย", "ตัวอักษรหลัง (ฟังก์ชัน)", "ความหมาย"],
+          "rows": [
+            ["P", "Pressure (ความดัน)", "I", "Indicator (ตัวแสดงค่า)"],
+            ["T", "Temperature (อุณหภูมิ)", "T", "Transmitter (ตัวส่งสัญญาณ)"],
+            ["F", "Flow (อัตราการไหล)", "C", "Controller (ตัวควบคุม)"],
+            ["L", "Level (ระดับ)", "V", "Valve (วาล์ว)"]
+          ]
+        }
+      ],
+      "examples": [
+        "PT = Pressure Transmitter (ตัวส่งสัญญาณความดัน)",
+        "LCV = Level Control Valve (วาล์วควบคุมระดับ)",
+        "FI = Flow Indicator (ตัวแสดงอัตราการไหล)"
+      ]
+    },
+    {
+      "id": "flow_tracing",
+      "title_th": "เทคนิคการไล่สายท่อ (Flow Tracing)",
+      "title_en": "Flow Tracing Techniques",
+      "content_th": "เวลาพี่ๆ ให้หน้างานจริง ต้องหัดไล่สายท่อ (Tracing) ให้ตรงกับแบบ P&ID",
+      "key_points": [
+        "1. หาอุปกรณ์หลักให้เจอก่อน (เช่น ถังหรือปั๊ม)",
+        "2. ดูทิศทางลูกศร (Flow Direction) บน P&ID และเทียบกับหน้างาน",
+        "3. ตรวจสอบ Tag Number ของอุปกรณ์และเครื่องมือวัดให้ตรงกัน 100%",
+        "4. หากหน้างานไม่ตรงกับ P&ID ต้องแจ้งพี่เลี้ยง! (อัปเดตแบบสำคัญมาก)"
+      ]
+    }
+  ]
+}

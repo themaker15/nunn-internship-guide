@@ -1,0 +1,153 @@
+{
+  "module": "safety_softskills",
+  "title_th": "ความปลอดภัย & การเตรียมใจสำหรับฝึกงาน",
+  "title_en": "Safety & Internship Readiness",
+  "topics": [
+    {
+      "id": "hse_basics",
+      "title_th": "หลักความปลอดภัยพื้นฐาน (HSE)",
+      "title_en": "Basic HSE Principles",
+      "content_th": "ความปลอดภัยคือสิ่งสำคัญที่สุดในโรงงาน ทุกคนมีสิทธิ์หยุดงานหากเห็นว่าไม่ปลอดภัย (Stop Work Authority)",
+      "content_en": "Safety is the highest priority in the plant. Everyone has the right to stop work if they see something unsafe (Stop Work Authority).",
+      "key_rules": [
+        "PPE สวมใส่ตลอดเวลาในพื้นที่โรงงาน: หมวกนิรภัย, แว่นตา, รองเท้าเซฟตี้, ชุดทนไฟ",
+        "ห้ามสูบบุหรี่และใช้ไฟเปิดในพื้นที่อันตราย (Hazardous Zone)",
+        "PTW (Permit to Work) ต้องได้รับอนุมัติก่อนทำงานซ่อมบำรุงทุกครั้ง",
+        "รู้จุด Muster Point และเส้นทางหนีฉุกเฉินของพื้นที่ที่ทำงาน",
+        "หากพบการรั่วไหลหรือเหตุผิดปกติ ให้แจ้งทันที อย่ารอ"
+      ]
+    },
+    {
+      "id": "ptw",
+      "title_th": "ระบบใบอนุญาตทำงาน (PTW)",
+      "title_en": "Permit to Work System (PTW)",
+      "content_th": "PTW คือระบบควบคุมความปลอดภัยที่กำหนดให้งานอันตรายทุกประเภทต้องได้รับใบอนุญาตก่อนเริ่มทำงาน",
+      "content_en": "PTW is a formal safety management system requiring written authorization for all hazardous work.",
+      "permit_types": [
+        {"type": "Hot Work Permit", "use_th": "งานที่ก่อให้เกิดประกายไฟ เช่น เชื่อม, ตัด, เจียร"},
+        {"type": "Cold Work Permit", "use_th": "งานซ่อมบำรุงทั่วไปที่ไม่ก่อประกายไฟ"},
+        {"type": "Confined Space Entry", "use_th": "การเข้าพื้นที่อับอากาศ เช่น ถัง, ท่อขนาดใหญ่"},
+        {"type": "Electrical Isolation", "use_th": "การตัดแยกวงจรไฟฟ้า (LOTO - Lockout/Tagout)"}
+      ]
+    },
+    {
+      "id": "internship_mindset",
+      "title_th": "การวางตัวและมายด์เซ็ทในการฝึกงาน",
+      "title_en": "Internship Mindset & Workplace Conduct",
+      "content_th": "การฝึกงานคือโอกาสเรียนรู้ ไม่ใช่การสอบ ทุกคนที่อยู่ที่นั่นอยากให้คุณสำเร็จ",
+      "content_en": "Internship is a learning opportunity, not an exam. Everyone there wants you to succeed.",
+      "tips": [
+        {
+          "title_th": "ถามคือฉลาด ไม่ใช่โง่",
+          "title_en": "Asking questions is smart, not dumb",
+          "detail_th": "วิศวกรผู้เชี่ยวชาญทุกคนเคยเป็นนักศึกษาฝึกงานที่ไม่รู้อะไรเลย การถามคำถามที่ดีแสดงถึงความสนใจและความใส่ใจ",
+          "detail_en": "Every expert was once a clueless intern. Asking good questions shows interest and engagement."
+        },
+        {
+          "title_th": "เมื่อไม่รู้คำตอบ ให้พูดว่า...",
+          "title_en": "When you don't know the answer, say...",
+          "detail_th": "ฉันยังไม่แน่ใจในเรื่องนี้ แต่ขอกลับไปค้นหาและตอบได้ไหมคะ — ประโยคนี้แสดงให้เห็นถึงความซื่อสัตย์และความรับผิดชอบ",
+          "detail_en": "'I'm not sure about this yet, but may I look it up and get back to you?' — This shows honesty and responsibility."
+        },
+        {
+          "title_th": "จดโน้ตทุกอย่าง",
+          "title_en": "Write everything down",
+          "detail_th": "พกสมุดหรือแท็บเล็ตไว้เสมอ การจดโน้ตแสดงถึงความตั้งใจและช่วยให้ไม่ต้องถามซ้ำ",
+          "detail_en": "Always carry a notebook or tablet. Taking notes shows dedication and means you won't have to ask twice."
+        },
+        {
+          "title_th": "มาก่อนเวลา ไปหลังเวลา",
+          "title_en": "Arrive early, leave late",
+          "detail_th": "ไม่ต้องมากเกินไป แค่ 10-15 นาทีก่อนก็พอ ให้เห็นว่าเราให้ความสำคัญกับงาน",
+          "detail_en": "Not excessive — just 10-15 minutes early shows you care about your work."
+        },
+        {
+          "title_th": "จัดการความเครียด",
+          "title_en": "Managing stress",
+          "detail_th": "เป็นเรื่องปกติมากที่จะรู้สึกกังวล แม้แต่วิศวกรอาวุโสก็ยังรู้สึกแบบนี้เมื่อเริ่มงานใหม่ หายใจลึกๆ แล้วจัดการทีละเรื่อง",
+          "detail_en": "Feeling anxious is completely normal — even senior engineers feel this way when starting somewhere new. Take deep breaths and tackle one thing at a time."
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "title_th": "ทักษะการสื่อสารในโรงงาน",
+      "title_en": "Communication Skills in the Plant",
+      "content_th": "การสื่อสารที่ดีเป็นทักษะที่สำคัญที่สุดในโรงงาน ไม่ใช่แค่ความรู้ด้านวิชาการ",
+      "content_en": "Good communication is the most important skill in the plant — not just technical knowledge.",
+      "scenarios": [
+        {
+          "situation_th": "พี่เลี้ยงถามคำถามที่ยาก แล้วเราไม่รู้",
+          "situation_en": "Your mentor asks a tough question you don't know",
+          "bad_response_th": "...นิ่งเงียบ หรือ พูดว่า ไม่รู้ แล้วหยุด",
+          "good_response_th": "ขอโทษนะคะ ยังไม่แน่ใจในเรื่องนี้ค่ะ แต่คิดว่าน่าจะเกี่ยวกับ... ถูกต้องไหมคะ?"
+        },
+        {
+          "situation_th": "ได้รับคำสั่งที่ไม่เข้าใจ",
+          "situation_en": "Given an instruction you don't understand",
+          "bad_response_th": "พยักหน้าแล้วทำเองโดยเดา",
+          "good_response_th": "ขอโทษนะคะ ขอให้ช่วยอธิบายส่วน [ที่ไม่เข้าใจ] อีกครั้งได้ไหมคะ กลัวทำผิดพลาดค่ะ"
+        },
+        {
+          "situation_th": "เห็นบางอย่างที่ดูไม่ถูกต้องในโรงงาน",
+          "situation_en": "You notice something that seems wrong in the plant",
+          "bad_response_th": "เงียบเพราะกลัวผิด",
+          "good_response_th": "พี่คะ สังเกตว่า [สิ่งที่เห็น] ดูไม่ปกติ อยากให้ช่วยดูด้วยได้ไหมคะ ไม่แน่ใจว่าเข้าใจถูกหรือเปล่า"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "hse_q1",
+      "type": "multiple_choice",
+      "question_th": "PPE พื้นฐานที่ต้องสวมใส่ตลอดเวลาในพื้นที่โรงงานมีอะไรบ้าง?",
+      "question_en": "What basic PPE must be worn at all times in the plant area?",
+      "options": [
+        "หมวกนิรภัย, แว่นตา, รองเท้าเซฟตี้, ชุดทนไฟ",
+        "หมวกนิรภัย และ รองเท้าเซฟตี้เท่านั้น",
+        "แค่แว่นตาป้องกัน",
+        "PPE ใส่เฉพาะเวลาทำงานซ่อมบำรุง"
+      ],
+      "correct": 0,
+      "explanation_th": "ถูกต้อง! PPE พื้นฐาน 4 อย่างต้องใส่ตลอดเวลาในพื้นที่โรงงานค่ะ เพราะอันตรายอาจเกิดขึ้นได้ทุกเมื่อ",
+      "explanation_en": "Correct! All 4 basic PPE items must be worn at all times in the plant area.",
+      "xp": 20,
+      "difficulty": "easy"
+    },
+    {
+      "id": "hse_q2",
+      "type": "multiple_choice",
+      "question_th": "PTW ย่อมาจากอะไร และใช้ทำอะไร?",
+      "question_en": "What does PTW stand for and what is it used for?",
+      "options": [
+        "Permit to Work — ใบอนุญาตทำงานสำหรับงานอันตราย",
+        "Process Treatment Work — กระบวนการบำบัดงาน",
+        "Plant Technical Work — งานเทคนิคในโรงงาน",
+        "Pressure Testing Work — การทดสอบความดัน"
+      ],
+      "correct": 0,
+      "explanation_th": "ถูกต้องมากเลยค่ะ! PTW = Permit to Work คือระบบควบคุมความปลอดภัยที่สำคัญมากในโรงงาน ก่อนทำงานซ่อมบำรุงทุกอย่างต้องมีใบอนุญาตนี้ก่อนเสมอ",
+      "explanation_en": "Exactly right! PTW = Permit to Work, a critical safety control system. All maintenance work requires this permit first.",
+      "xp": 20,
+      "difficulty": "easy"
+    },
+    {
+      "id": "comm_q1",
+      "type": "scenario",
+      "question_th": "พี่เลี้ยงถามว่า 'ทำไม Demethanizer ถึงต้องทำงานที่อุณหภูมิต่ำมาก?' แล้วเราจำไม่ได้แน่ชัด ควรตอบว่าอย่างไร?",
+      "question_en": "Your mentor asks 'Why does the Demethanizer need to operate at very low temperatures?' and you can't quite remember. What should you say?",
+      "options": [
+        "...(นิ่งเงียบ)...",
+        "ไม่รู้ค่ะ",
+        "คิดว่าเพราะมีเทนมีจุดเดือดต่ำมากค่ะ เลยต้องใช้อุณหภูมิต่ำเพื่อให้มีเทนออกไปทางด้านบนได้ ถูกต้องไหมคะ?",
+        "ขอดูตำราก่อนนะคะ"
+      ],
+      "correct": 2,
+      "explanation_th": "เยี่ยมมากเลยค่ะ! ตอบข้อ 3 ดีที่สุด เพราะ (1) พยายามคิดและตอบ แสดงถึงความพยายาม (2) ถามกลับว่า 'ถูกต้องไหม' เปิดให้พี่เลี้ยงช่วยแก้ไขได้ (3) แสดงถึงความกล้าที่จะพูดแม้ไม่แน่ใจ 100% ✨",
+      "explanation_en": "Option 3 is best! It (1) shows effort by attempting an answer, (2) invites correction with 'is that right?', and (3) shows courage to speak even when not 100% sure.",
+      "xp": 30,
+      "difficulty": "medium"
+    }
+  ]
+}

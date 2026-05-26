@@ -1,0 +1,133 @@
+{
+  "module": "overview_quiz",
+  "title_th": "ภาพรวมโรงแยกก๊าซระยอง",
+  "title_en": "PTT Rayong Gas Separation Overview",
+  "quizzes": [
+    {
+      "id": "ov_q1",
+      "type": "multiple_choice",
+      "question_th": "ก๊าซธรรมชาติที่เข้ามาในโรงแยกก๊าซระยองมาจากที่ไหน?",
+      "question_en": "Where does the natural gas entering the Rayong separation plant come from?",
+      "options": ["อ่าวไทย ผ่านท่อส่งก๊าซใต้ทะเล", "แหล่งก๊าซในพม่า", "การนำเข้า LNG จากต่างประเทศ", "แหล่งก๊าซในภาคเหนือของไทย"],
+      "correct": 0,
+      "explanation_th": "ถูกต้องเลยค่ะ! ก๊าซมาจากอ่าวไทยผ่านท่อส่งก๊าซใต้ทะเล มาที่นิคมอุตสาหกรรมมาบตาพุด จังหวัดระยอง 🌊",
+      "explanation_en": "Correct! Gas comes from the Gulf of Thailand via subsea pipelines to Map Ta Phut Industrial Estate, Rayong.",
+      "xp": 15,
+      "difficulty": "easy"
+    },
+    {
+      "id": "ov_q2",
+      "type": "multiple_choice",
+      "question_th": "ผลิตภัณฑ์หลักของโรงแยกก๊าซ ปตท. มีอะไรบ้าง?",
+      "question_en": "What are the main products of PTT's gas separation plant?",
+      "options": [
+        "มีเทน, อีเทน, โพรเพน, LPG, คอนเดนเสท",
+        "น้ำมันดีเซล, น้ำมันเบนซิน, LPG",
+        "ก๊าซไฮโดรเจน, ออกซิเจน, ไนโตรเจน",
+        "น้ำมันดิบ, น้ำมันก๊าด, น้ำมันเตา"
+      ],
+      "correct": 0,
+      "explanation_th": "เยี่ยมมากค่ะ! ผลิตภัณฑ์ทั้ง 5 นี้ถูกแยกออกมาตามลำดับจุดเดือด และแต่ละตัวมีการใช้งานที่แตกต่างกัน",
+      "explanation_en": "Excellent! These 5 products are separated sequentially by boiling point, each with different applications.",
+      "xp": 20,
+      "difficulty": "easy"
+    },
+    {
+      "id": "ov_q3",
+      "type": "multiple_choice",
+      "question_th": "ขั้นตอนแรกสุดในการประมวลผลก๊าซธรรมชาติก่อนแยกส่วนประกอบคืออะไร?",
+      "question_en": "What is the very first step in processing natural gas before component separation?",
+      "options": [
+        "การกลั่นแยก (Fractionation)",
+        "การบำบัดเบื้องต้น — กำจัดสิ่งเจือปน (Pre-treatment)",
+        "การทำให้เย็นลง (Cryogenic Cooling)",
+        "การอัดก๊าซ (Compression)"
+      ],
+      "correct": 1,
+      "explanation_th": "ถูกต้องค่ะ! ต้องกำจัดสิ่งเจือปนออกก่อนเสมอ ไม่ว่าจะเป็นปรอท, ก๊าซกรด (CO₂, H₂S) และน้ำ เพื่อป้องกันอุปกรณ์เสียหาย ✨",
+      "explanation_en": "Correct! Impurities (mercury, acid gases, water) must always be removed first to protect downstream equipment.",
+      "xp": 20,
+      "difficulty": "easy"
+    },
+    {
+      "id": "proc_q1",
+      "type": "multiple_choice",
+      "question_th": "Turbo-Expander ในกระบวนการแยกก๊าซทำงานอย่างไร?",
+      "question_en": "How does the Turbo-Expander work in the gas separation process?",
+      "options": [
+        "อัดก๊าซให้มีความดันสูงขึ้น",
+        "ลดความดันและอุณหภูมิอย่างรวดเร็ว ทำให้ไฮโดรคาร์บอนหนักกลั่นตัว",
+        "ทำให้ก๊าซร้อนขึ้นเพื่อเพิ่มการไหล",
+        "กรองสิ่งเจือปนออกจากก๊าซ"
+      ],
+      "correct": 1,
+      "explanation_th": "ดีมากเลยค่ะ! Turbo-Expander ใช้หลักการขยายตัวแบบ Isentropic ทำให้อุณหภูมิลดลงรวดเร็ว (Joule-Thomson effect) จนไฮโดรคาร์บอนหนักกลายเป็นของเหลว",
+      "explanation_en": "Great! The Turbo-Expander uses isentropic expansion to rapidly drop temperature (Joule-Thomson effect) causing heavier hydrocarbons to condense.",
+      "xp": 30,
+      "difficulty": "medium"
+    },
+    {
+      "id": "proc_q2",
+      "type": "ordering",
+      "question_th": "เรียงลำดับคอลัมน์กลั่นใน Fractionation Train จากต้นจนจบ",
+      "question_en": "Order the distillation columns in the Fractionation Train from first to last",
+      "items": ["Depropanizer", "Demethanizer", "Debutanizer", "Deethanizer"],
+      "correct_order": [1, 3, 0, 2],
+      "explanation_th": "ลำดับที่ถูกต้องคือ: Demethanizer → Deethanizer → Depropanizer → Debutanizer เรียงตามน้ำหนักโมเลกุลจากเบาไปหนัก",
+      "explanation_en": "Correct order: Demethanizer → Deethanizer → Depropanizer → Debutanizer, ordered by molecular weight from light to heavy.",
+      "xp": 40,
+      "difficulty": "medium"
+    },
+    {
+      "id": "proc_q3",
+      "type": "multiple_choice",
+      "question_th": "Demethanizer ใช้แยกอะไรออกจากกัน และสารใดที่ออกทางด้านบน (Overhead)?",
+      "question_en": "What does the Demethanizer separate, and which product comes out as the overhead?",
+      "options": [
+        "แยกอีเทนออก — โพรเพนออกทางด้านบน",
+        "แยกมีเทนออกจาก NGL — มีเทน (ก๊าซขาย) ออกทางด้านบน",
+        "แยกน้ำออก — ไอน้ำออกทางด้านบน",
+        "แยก LPG ออก — บิวเทนออกทางด้านบน"
+      ],
+      "correct": 1,
+      "explanation_th": "สุดยอดเลยค่ะ! Demethanizer แยกมีเทน (ก๊าซขาย/Sales Gas) ออกทางด้านบน ส่วน NGL ที่หนักกว่าลงไปด้านล่างเพื่อส่งเข้า Fractionation Train ต่อไป",
+      "explanation_en": "Excellent! The Demethanizer separates methane (sales gas) as the overhead product, while heavier NGLs go to the bottom for further fractionation.",
+      "xp": 25,
+      "difficulty": "medium"
+    },
+    {
+      "id": "thermo_q1",
+      "type": "multiple_choice",
+      "question_th": "ทำไมในการกลั่นแยก เราถึงแยกมีเทน (CH₄) ออกก่อนอีเทน (C₂H₆)?",
+      "question_en": "In fractional distillation, why is methane (CH₄) separated before ethane (C₂H₆)?",
+      "options": [
+        "เพราะมีเทนหนักกว่า",
+        "เพราะมีเทนมีจุดเดือดต่ำกว่า (-161°C) จึงกลายเป็นก๊าซง่ายกว่า",
+        "เพราะมีเทนราคาถูกกว่า",
+        "เพราะมีเทนระเบิดได้ง่ายกว่า"
+      ],
+      "correct": 1,
+      "explanation_th": "ถูกต้องเลยค่ะ! การกลั่นแยกอาศัยความแตกต่างของจุดเดือด (Boiling Point) มีเทนมีจุดเดือด -161°C ต่ำกว่าอีเทน (-89°C) มาก จึงแยกออกมาได้ก่อน นี่คือหัวใจของ Fractional Distillation! 🎯",
+      "explanation_en": "Correct! Fractional distillation relies on boiling point differences. Methane (-161°C) boils much lower than ethane (-89°C), so it separates first. This is the heart of fractional distillation!",
+      "xp": 35,
+      "difficulty": "medium"
+    },
+    {
+      "id": "hard_q1",
+      "type": "multiple_choice",
+      "question_th": "ทำไมต้องกำจัดน้ำ (Dehydration) ออกก่อนกระบวนการไครโอเจนิก?",
+      "question_en": "Why must water be removed (Dehydration) before the cryogenic process?",
+      "options": [
+        "เพราะน้ำทำให้ก๊าซหนักขึ้น",
+        "เพราะที่อุณหภูมิต่ำมาก น้ำและไฮโดรคาร์บอนรวมตัวกันเป็น Gas Hydrate ที่แข็งเหมือนน้ำแข็ง อุดตันท่อและอุปกรณ์",
+        "เพราะน้ำทำให้ก๊าซมีความดันสูงขึ้น",
+        "เพราะน้ำทำให้สีของผลิตภัณฑ์เปลี่ยน"
+      ],
+      "correct": 1,
+      "explanation_th": "เก่งมากเลยค่ะ! Gas Hydrate (Clathrate) เกิดจากน้ำและไฮโดรคาร์บอนรวมตัวกันที่อุณหภูมิต่ำและความดันสูง แข็งเหมือนน้ำแข็ง และสามารถอุดตันท่อทั้งหมดได้ นี่คือสาเหตุที่ Dehydration Unit สำคัญมาก!",
+      "explanation_en": "Excellent! Gas Hydrates (Clathrates) form when water and hydrocarbons combine at low temperatures and high pressures, creating ice-like solids that can completely block pipelines. That's why Dehydration is critical!",
+      "xp": 50,
+      "difficulty": "hard"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "module": "processes",
+  "title_th": "กระบวนการแยกก๊าซ",
+  "title_en": "Gas Separation Processes",
+  "topics": [
+    {
+      "id": "overview",
+      "title_th": "ภาพรวมโรงแยกก๊าซระยอง",
+      "title_en": "PTT Rayong GSP Overview",
+      "content_th": "โรงแยกก๊าซธรรมชาติของ ปตท. ตั้งอยู่ที่นิคมอุตสาหกรรมมาบตาพุด จังหวัดระยอง รับก๊าซธรรมชาติจากอ่าวไทยผ่านท่อส่งก๊าซ แล้วแยกออกเป็นผลิตภัณฑ์ต่างๆ ได้แก่ ก๊าซมีเทน อีเทน โพรเพน แอลพีจี และคอนเดนเสท",
+      "content_en": "PTT's Gas Separation Plants (GSP) at Map Ta Phut Industrial Estate, Rayong receive natural gas from the Gulf of Thailand via pipeline and separate it into methane, ethane, propane, LPG, and condensates.",
+      "key_facts": [
+        "GSP 1-7 located at Map Ta Phut, Rayong",
+        "GSP-6 is one of the world's largest gas processing facilities",
+        "GSP-7 uses NGL-MAX technology for enhanced recovery",
+        "Raw gas comes from Gulf of Thailand fields via subsea pipelines"
+      ]
+    },
+    {
+      "id": "pretreatment",
+      "title_th": "การบำบัดก๊าซเบื้องต้น",
+      "title_en": "Pre-treatment / Feed Gas Treating",
+      "content_th": "ก่อนแยกก๊าซ ต้องกำจัดสิ่งเจือปนออกก่อน ได้แก่ สารปรอท, ก๊าซกรด (CO₂, H₂S), และน้ำ เพื่อป้องกันการกัดกร่อน การอุดตัน และความปลอดภัย",
+      "content_en": "Raw gas must be purified before separation to remove contaminants.",
+      "units": [
+        {
+          "name_th": "หน่วยกำจัดปรอท (MRU)",
+          "name_en": "Mercury Removal Unit (MRU)",
+          "purpose_th": "กำจัดปรอทเพื่อป้องกันการกัดกร่อนอุปกรณ์อลูมิเนียมในระบบแช่เย็น",
+          "purpose_en": "Removes mercury to protect aluminum heat exchangers in cryogenic sections",
+          "operating_condition": "Ambient temperature, fixed-bed adsorbent (sulfur-impregnated activated carbon)"
+        },
+        {
+          "name_th": "หน่วยกำจัดก๊าซกรด (AGRU)",
+          "name_en": "Acid Gas Removal Unit (AGRU)",
+          "purpose_th": "ดูดซับ CO₂ และ H₂S ด้วยสารละลายเอมีน (MDEA หรือ DEA)",
+          "purpose_en": "Absorbs CO₂ and H₂S using amine solution (MDEA or DEA)",
+          "operating_condition": "Absorber: ~40-50°C, 60-70 bar | Regenerator: ~120°C, ~1.7 bar"
+        },
+        {
+          "name_th": "หน่วยดูดซับน้ำ (Dehydration Unit)",
+          "name_en": "Dehydration Unit",
+          "purpose_th": "กำจัดไอน้ำด้วย TEG (Triethylene Glycol) เพื่อป้องกันการเกิดไฮเดรตในส่วนแช่เย็น",
+          "purpose_en": "Removes water vapor using TEG (Triethylene Glycol) to prevent hydrate formation",
+          "operating_condition": "Contactor: 40-60°C | Water dew point target: < -10°C"
+        }
+      ]
+    },
+    {
+      "id": "ngl_recovery",
+      "title_th": "การกู้คืน NGL",
+      "title_en": "NGL Recovery (Cryogenic Section)",
+      "content_th": "ก๊าซที่ผ่านการบำบัดแล้วจะถูกทำให้เย็นลงจนถึงอุณหภูมิต่ำมากด้วยกระบวนการไครโอเจนิก เพื่อให้ไฮโดรคาร์บอนหนักกลั่นตัวเป็นของเหลว",
+      "content_en": "Purified gas is cooled to cryogenic temperatures to condense heavier hydrocarbons (NGL) from the gas stream.",
+      "units": [
+        {
+          "name_th": "Turbo-Expander",
+          "name_en": "Turbo-Expander",
+          "purpose_th": "ลดความดันและอุณหภูมิอย่างรวดเร็วด้วยการขยายตัว ทำให้ไฮโดรคาร์บอนหนักกลั่นตัว (Joule-Thomson effect)",
+          "purpose_en": "Rapidly drops pressure and temperature via isentropic expansion, condensing heavy hydrocarbons",
+          "operating_condition": "Inlet: ~40 bar, -30°C | Outlet: ~15-20 bar, -80 to -100°C"
+        },
+        {
+          "name_th": "Demethanizer",
+          "name_en": "Demethanizer",
+          "purpose_th": "คอลัมน์แยกมีเทน (ก๊าซขาย) ออกจากส่วนผสม NGL โดยมีเทนออกทางด้านบน NGL ออกทางด้านล่าง",
+          "purpose_en": "Separates methane (sales gas) overhead from the NGL mixture at the bottom",
+          "operating_condition": "Top: ~-90°C | Bottom: ~-30°C | Pressure: ~20-30 bar"
+        }
+      ]
+    },
+    {
+      "id": "fractionation",
+      "title_th": "หน่วยกลั่นแยก (Fractionation Train)",
+      "title_en": "Fractionation Train",
+      "content_th": "NGL ที่ได้จาก Demethanizer จะถูกส่งไปยังชุดคอลัมน์กลั่น เพื่อแยกแต่ละองค์ประกอบตามจุดเดือด",
+      "content_en": "NGL from the demethanizer is fed to a series of distillation columns to separate each component by boiling point.",
+      "columns": [
+        {
+          "name_th": "Deethanizer",
+          "name_en": "Deethanizer",
+          "separates_th": "แยกอีเทน (C₂) ออกจากส่วนผสม C₂+",
+          "separates_en": "Separates ethane (C₂) overhead from C₃+ bottoms",
+          "overhead_product": "Ethane (C₂) — ป้อน Ethylene Cracker",
+          "bottom_product": "C₃+ mixture",
+          "operating_condition": "Top: ~-5 to 10°C | Bottom: ~70-90°C | Pressure: ~20-25 bar"
+        },
+        {
+          "name_th": "Depropanizer",
+          "name_en": "Depropanizer",
+          "separates_th": "แยกโพรเพน (C₃) ออกจาก C₄+",
+          "separates_en": "Separates propane (C₃) overhead from C₄+ bottoms",
+          "overhead_product": "Propane (C₃) — LPG component or petrochemical feedstock",
+          "bottom_product": "C₄+ mixture",
+          "operating_condition": "Top: ~40-55°C | Bottom: ~120-140°C | Pressure: ~15-20 bar"
+        },
+        {
+          "name_th": "Debutanizer",
+          "name_en": "Debutanizer",
+          "separates_th": "แยกบิวเทน (C₄) ออกจากคอนเดนเสท (C₅+)",
+          "separates_en": "Separates butanes (C₄) overhead from natural gasoline/condensate (C₅+) bottoms",
+          "overhead_product": "Butane (i-C₄/n-C₄) — LPG blending",
+          "bottom_product": "Natural Gasoline (C₅+) — NGL / condensate",
+          "operating_condition": "Top: ~50-65°C | Bottom: ~150-170°C | Pressure: ~5-8 bar"
+        }
+      ]
+    }
+  ]
+}
