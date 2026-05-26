@@ -129,6 +129,7 @@ function nav(to) {
     'chemistry-basics':  loadChemistryBasics,
     'engineering-basics': loadEngineeringBasics,
     'quiz-mode':         loadQuizMode,
+    'intern-work':       loadInternWork,
     'internship-life':   loadInternshipLife,
     'life-safety':       loadLifeSafety
   };
@@ -494,9 +495,103 @@ async function loadInternshipLife() {
       <div class="info-body">${body}</div></div>`;
   });
 
+  html += `<div class="section-label" style="margin-top:1.5rem">💌 เทคนิคการสื่อสาร & การรับมือความอึดอัด</div>`;
+  html += accordion('❓ ไม่รู้จะถามใคร หรือ ควรถามตอนไหนดี', 'Who & When to Contact', `
+    <p class="info-desc">บางทีเราก็เกรงใจพี่ๆ กลัวจะไปกวนเวลาทำงาน มาดูหลักการง่ายๆ กันค่ะ</p>
+    <div class="unit-card">
+      <div class="unit-name">1. ควรถามใคร? (Who to ask)</div>
+      <div class="unit-purpose">• <strong>คำถามเชิงวิศวกรรม/หลักการ:</strong> ถามพี่ Mentor หรือ พี่ Engineer ประจำหน่วย</div>
+      <div class="unit-purpose">• <strong>คำถามหน้างาน/วาล์วอยู่ตรงไหน:</strong> ถามพี่ Operator (OP) หรือ Field Operator</div>
+    </div>
+    <div class="unit-card" style="margin-top:0.5rem">
+      <div class="unit-name">2. ควรถามตอนไหน? (When to ask)</div>
+      <div class="unit-purpose">⚠️ <strong>หลีกเลี่ยงช่วงเปลี่ยนกะ (Shift Handover):</strong> ปกติจะเป็นช่วง 07:00-08:00 และ 19:00-20:00 เพราะพี่ๆ กำลังยุ่งกับการส่งมอบงาน</div>
+      <div class="unit-purpose">✅ <strong>เวลาที่เหมาะสม:</strong> หลังประชุมเช้าเสร็จ (ประมาณ 09:30-11:00) หรือช่วงบ่าย (13:30-15:30)</div>
+    </div>
+  `);
+
+  html += accordion('📝 เขียน Email หรือ Line ทางการยังไงดี', 'Formal Communication Templates', `
+    <p class="info-desc">เทมเพลตสำหรับก๊อปปี้ไปใช้ได้เลย! ปรับแก้แค่ในวงเล็บนะคะ</p>
+    
+    <div class="tip-block"><div class="tip-block-title">✉️ 1. อีเมลขอข้อมูลจากแผนกอื่น</div>
+    <div class="tip-block-detail" style="font-family: monospace; white-space: pre-wrap; font-size: 0.8rem; background: rgba(0,0,0,0.05); padding: 0.5rem; border-radius: 4px;">หัวข้อ: ขอความอนุเคราะห์ข้อมูล [ระบุเรื่อง เช่น ค่า Pressure ของเครื่อง V-101] สำหรับโปรเจกต์นักศึกษาฝึกงาน
+
+เรียน พี่ [ชื่อพี่ หรือ ชื่อตำแหน่ง],
+
+หนูชื่อ นุ่นน เป็นนักศึกษาฝึกงาน แผนก [ชื่อแผนกเรา] ค่ะ
+ขณะนี้หนูติดโปรเจกต์เรื่อง [ชื่อโปรเจกต์ย่อๆ] ซึ่งจำเป็นต้องใช้ข้อมูล [ระบุสิ่งที่ต้องการให้ชัดเจน]
+เพื่อให้การวิเคราะห์ครบถ้วน หนูจึงขอรบกวนสอบถามหรือขอข้อมูลส่วนนี้จากทางพี่ค่ะ 
+
+หากพี่สะดวกให้หนูเข้าไปปรึกษาหรืออธิบายเพิ่มเติม สามารถแจ้งเวลาได้เลยนะคะ
+ขอบคุณมากค่ะ
+นุ่นน (นักศึกษาฝึกงาน)</div></div>
+
+    <div class="tip-block" style="margin-top:0.5rem"><div class="tip-block-title">📱 2. ทัก Line พี่ Mentor ขอคำปรึกษา</div>
+    <div class="tip-block-detail" style="font-family: monospace; white-space: pre-wrap; font-size: 0.8rem; background: rgba(0,0,0,0.05); padding: 0.5rem; border-radius: 4px;">สวัสดีค่ะพี่ [ชื่อพี่] หนูขออนุญาตรบกวนเวลาสักครู่นะคะ พอดีหนูทำ [งานที่ทำอยู่] มาถึงจุดที่ติดปัญหาตรง [ระบุจุดที่ติดสั้นๆ] หากพี่สะดวก หนูขออนุญาตเข้าไปปรึกษาที่โต๊ะสัก 5-10 นาที ได้ไหมคะ ขอบคุณค่ะ 🙏</div></div>
+  `);
+
   html += '</div>';
   cont.innerHTML = html;
   if(!S.badges.includes('safety_read')) { S.badges.push('safety_read'); save(); checkBadges(); }
+}
+
+// ─── INTERN WORK & AI ───────────────────────────────────────────
+async function loadInternWork() {
+  const cont = qs('content-intern-work');
+  let html = '<div class="content-wrap">';
+
+  html += `<div style="background:linear-gradient(135deg,rgba(156,39,176,.1),rgba(255,159,67,.07));border:1px solid rgba(156,39,176,.25);border-radius:24px;padding:1.5rem;text-align:center;margin-bottom:1rem">
+    <div style="font-size:2.5rem;margin-bottom:.5rem">💻🤖</div>
+    <div style="font-weight:700;color:#9c27b0;margin-bottom:.4rem">พี่ๆ จะสั่งงานอะไร? และจะใช้ AI ช่วยยังไงให้ไวขึ้น!</div>
+    <p style="color:var(--text2);font-size:.85rem;line-height:1.6;margin-bottom:0">การเตรียมพร้อมก่อนเจอโจทย์จริง จะทำให้นุ่นนรับมือได้อย่างมั่นใจ และใช้เครื่องมืออย่าง AI ให้เกิดประโยชน์สูงสุดค่ะ</p>
+  </div>`;
+
+  html += `<div class="section-label">📋 งานที่เด็กฝึกงานมักจะได้ทำ</div>`;
+  
+  html += accordion('1. ดึงข้อมูลและจัดการ Data จาก DCS', 'Data Collection & Formatting', `
+    <div class="unit-card">
+      <div class="unit-name">📌 งานที่เจอ:</div>
+      <div class="unit-purpose">พี่ๆ อาจจะให้นุ่นนดึงข้อมูลค่า Temperature, Pressure, Flow จากระบบ DCS ย้อนหลัง 1-6 เดือน แล้วนำมาจัดเรียงใน Excel เพื่อพล็อตกราฟหา Trend ที่ผิดปกติ</div>
+    </div>
+    <div class="enc-card" style="margin-top:.5rem;padding:.75rem;background:rgba(156,39,176,.05);border-color:rgba(156,39,176,.15)">
+      <div style="color:#9c27b0;font-weight:700;margin-bottom:0.2rem">🤖 วิธีใช้ AI ช่วย: เขียน Excel VBA / Formula</div>
+      <div style="font-size:0.8rem;color:var(--text2)">
+        <strong>Prompt สำหรับ ChatGPT/Claude:</strong><br>
+        <span style="font-family:monospace">"ฉันมีข้อมูล Excel 30,000 แถว คอลัมน์ A คือวันที่และเวลา (DD/MM/YYYY HH:MM) คอลัมน์ B คือค่า Pressure ช่วยเขียน VBA Code หรือสูตร Excel เพื่อหาค่าเฉลี่ยรายวัน พร้อมวิธีนำไปใช้งานทีละสเต็ปแบบเข้าใจง่าย"</span>
+      </div>
+    </div>
+  `, true);
+
+  html += accordion('2. อัปเดตแบบแปลน (P&ID) หรือคู่มือปฏิบัติงาน', 'Updating P&ID & Manuals', `
+    <div class="unit-card">
+      <div class="unit-name">📌 งานที่เจอ:</div>
+      <div class="unit-purpose">ลงพื้นที่หน้างาน (Field) นำ P&ID ใบเก่าไปเช็คว่ามีท่อใหม่หรือวาล์วใหม่เพิ่มมาไหม (MOC) แล้วนำกลับมาขีดเขียนแก้ไข หรือสรุปคู่มือ Operating Manual เล่มหนาๆ</div>
+    </div>
+    <div class="enc-card" style="margin-top:.5rem;padding:.75rem;background:rgba(156,39,176,.05);border-color:rgba(156,39,176,.15)">
+      <div style="color:#9c27b0;font-weight:700;margin-bottom:0.2rem">🤖 วิธีใช้ AI ช่วย: สรุปคู่มือยาวๆ</div>
+      <div style="font-size:0.8rem;color:var(--text2)">
+        <strong>Prompt:</strong><br>
+        <span style="font-family:monospace">"ทำหน้าที่เป็นวิศวกรเคมีซีเนียร์ ฉันจะแนบไฟล์คู่มือการ Start-up ปั๊ม P-201 ช่วยสรุปขั้นตอนเป็น Bullet points ทีละขั้นตอนที่เข้าใจง่าย สำหรับนำไปสอนพนักงานใหม่ และเน้นย้ำจุดที่ต้องระวังเรื่องความปลอดภัยเป็นพิเศษ"</span>
+      </div>
+    </div>
+  `);
+
+  html += accordion('3. คำนวณ Mass & Heat Balance เบื้องต้น', 'Basic Engineering Calculations', `
+    <div class="unit-card">
+      <div class="unit-name">📌 งานที่เจอ:</div>
+      <div class="unit-purpose">ตรวจสอบประสิทธิภาพของ Heat Exchanger (ค่า U) หรือคำนวณหาสัดส่วนผลิตภัณฑ์ที่ออกยอด/ก้น คอลัมน์ (Yield) ว่าตรงกับทฤษฎีไหม</div>
+    </div>
+    <div class="enc-card" style="margin-top:.5rem;padding:.75rem;background:rgba(156,39,176,.05);border-color:rgba(156,39,176,.15)">
+      <div style="color:#9c27b0;font-weight:700;margin-bottom:0.2rem">🤖 วิธีใช้ AI ช่วย: ตรวจสอบคอนเซปต์และหาค่าคงที่</div>
+      <div style="font-size:0.8rem;color:var(--text2)">
+        <strong>Prompt:</strong><br>
+        <span style="font-family:monospace">"ฉันกำลังคำนวณ Heat duty ของ Shell and Tube Heat Exchanger ที่ใช้ cooling water หล่อเย็นก๊าซโพรเพน ช่วยลิสต์ตัวแปรที่ฉันต้องหาค่า (เช่น Cp ของโพรเพน, ขาเข้าขาออก) และแนะนำสมการที่ต้องใช้ พร้อมตัวอย่างการคำนวณเบื้องต้น"</span>
+      </div>
+    </div>
+  `);
+
+  html += '</div>';
+  cont.innerHTML = html;
 }
 
 // ─── LIFE SAFETY ───────────────────────────────────────────────
@@ -643,6 +738,69 @@ async function loadEngineeringBasics() {
       <div class="info-body">${body}</div>
     </div>`;
   });
+
+  html += `<div class="section-label" style="margin-top:1.5rem">📸 Vision Study: สัญลักษณ์ vs ของจริง</div>`;
+  html += `<p style="font-size:.8rem;color:var(--text2);margin-bottom:.75rem;line-height:1.6">เมื่อเห็นสัญลักษณ์ใน P&ID แล้ว ของจริงหน้าตาเป็นยังไง? และต้องระวังอะไรบ้าง? มาดูกันค่ะ!</p>`;
+  
+  // Vision Study Cards
+  html += `
+  <div class="vision-study-card">
+    <div class="vs-title">1. Heat Exchanger (เครื่องแลกเปลี่ยนความร้อน)</div>
+    <div class="vs-images">
+      <div class="vs-img-box">
+        <div class="vs-img-label">ในแบบ P&ID</div>
+        <div style="font-size:3rem; padding: 1rem; text-align: center; color: var(--teal);">⬢</div>
+        <div style="font-size:0.7rem;text-align:center;color:var(--text3)">สัญลักษณ์วงกลมมีเส้นหยักผ่าน</div>
+      </div>
+      <div class="vs-img-box">
+        <div class="vs-img-label">หน้างานจริง</div>
+        <img src="assets/real_heatexchanger.jpg" style="width:100%;height:100px;object-fit:cover;border-radius:6px;margin-top:0.5rem;" alt="Real Heat Exchanger"/>
+      </div>
+    </div>
+    <div class="vs-details">
+      <div class="vs-detail-item"><strong>รูปร่าง:</strong> เป็นทรงกระบอกแนวนอนยาวๆ มีฝาเปิดที่หัวท้าย (Shell and Tube) หรือบางทีตั้งเป็นแผง (Plate)</div>
+      <div class="vs-detail-item"><strong>ข้อควรระวัง:</strong> อุณหภูมิสูงมาก! ห้ามสัมผัสโดยตรง ท่อฝั่งใน (Tube) มักจะตันง่าย (Fouling) พี่ๆ มักจะให้คำนวณค่า U-value เพื่อดูว่าถึงเวลาต้องล้างหรือยัง</div>
+    </div>
+  </div>
+
+  <div class="vision-study-card" style="margin-top:1rem">
+    <div class="vs-title">2. Vessel / Reactor (ถังแยก หรือ เครื่องปฏิกรณ์)</div>
+    <div class="vs-images">
+      <div class="vs-img-box">
+        <div class="vs-img-label">ในแบบ P&ID</div>
+        <div style="font-size:3rem; padding: 1rem; text-align: center; color: var(--warm);">⚗️</div>
+        <div style="font-size:0.7rem;text-align:center;color:var(--text3)">สัญลักษณ์รูปแคปซูล หรือทรงกระบอกตั้ง</div>
+      </div>
+      <div class="vs-img-box">
+        <div class="vs-img-label">หน้างานจริง</div>
+        <img src="assets/real_reactor.jpg" style="width:100%;height:100px;object-fit:cover;border-radius:6px;margin-top:0.5rem;" alt="Real Reactor"/>
+      </div>
+    </div>
+    <div class="vs-details">
+      <div class="vs-detail-item"><strong>รูปร่าง:</strong> ถังเหล็กขนาดใหญ่มาก บางอันสูงเป็นตึกหลายชั้น (Column) มักหุ้มฉนวนสีเงินๆ รอบตัว</div>
+      <div class="vs-detail-item" style="color:var(--red)"><strong>ข้อควรระวัง:</strong> แรงดัน (Pressure) ภายในสูงมาก! สังเกตวาล์วระบายแรงดัน (Safety Relief Valve) ด้านบน หากมีเสียงฟู่หรือสั่นผิดปกติ ให้รีบถอยห่างและแจ้งหน้างานทันที</div>
+    </div>
+  </div>
+
+  <div class="vision-study-card" style="margin-top:1rem">
+    <div class="vs-title">3. Pipes & Valves (ท่อและวาล์วต่างๆ)</div>
+    <div class="vs-images">
+      <div class="vs-img-box">
+        <div class="vs-img-label">ในแบบ P&ID</div>
+        <div style="font-size:3rem; padding: 1rem; text-align: center; color: var(--purple);">⧖</div>
+        <div style="font-size:0.7rem;text-align:center;color:var(--text3)">เส้นตรง และ สัญลักษณ์โบว์ทับเส้นท่อ</div>
+      </div>
+      <div class="vs-img-box">
+        <div class="vs-img-label">หน้างานจริง</div>
+        <img src="assets/real_pipes.jpg" style="width:100%;height:100px;object-fit:cover;border-radius:6px;margin-top:0.5rem;" alt="Real Pipes"/>
+      </div>
+    </div>
+    <div class="vs-details">
+      <div class="vs-detail-item"><strong>หน้างาน:</strong> ท่อเป็นร้อยๆ เส้นพันกัน! (Pipe Rack) วาล์วมีทั้งแบบหมุนมือ (Manual) และมีกล่องสีๆ ควบคุม (Control Valve)</div>
+      <div class="vs-detail-item"><strong>เทคนิคการดู:</strong> สังเกต <strong style="color:var(--teal)">ลูกศรบอกทิศทางการไหล</strong> และรหัสสีบนท่อ (เช่น สีเหลือง=ก๊าซ, สีเขียว=น้ำ) เวลาไล่ไลน์ท่อ ให้เดินตามลูกศรทีละเส้นค่ะ</div>
+    </div>
+  </div>
+  `;
 
   html += '</div>';
   cont.innerHTML = html;
