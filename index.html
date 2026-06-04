@@ -70,6 +70,9 @@
       </div>
     </div>
 
+    <!-- COUNTDOWN WIDGET -->
+    <div class="countdown-widget" id="countdown-widget" onclick="nav('calendar')"></div>
+
     <!-- MEET THE CREW -->
     <div class="section-label">🐧 เพื่อนคู่ใจของนุ่นน</div>
     <div class="crew-card" onclick="toggleCrew()">
@@ -117,6 +120,17 @@
     <!-- MODULES -->
     <div class="section-label">📚 เนื้อหาทั้งหมด</div>
     <div class="modules-list">
+
+      <div class="mod-card mod-card-calendar" onclick="nav('calendar')">
+        <div class="mod-icon">📅</div>
+        <div class="mod-body">
+          <div class="mod-badge" style="background:rgba(255,107,157,.15);color:var(--pink)">นุ่นนชอบ!</div>
+          <div class="mod-title">ปฏิทินนับถอยหลัง 💕</div>
+          <div class="mod-en">Internship Countdown Calendar</div>
+          <div class="mod-desc">นับวัน ✓ ทุกวันที่ผ่านไป — ดูว่าเหลืออีกกี่วัน ลุยต่อได้!</div>
+        </div>
+        <div class="mod-arrow">›</div>
+      </div>
 
       <div class="mod-card" onclick="nav('plant-overview')">
         <div class="mod-icon">🏭</div>
@@ -273,6 +287,15 @@
       <div><div class="screen-title">💻 งานของเด็กฝึกงาน &amp; การใช้ AI</div><div class="screen-en">Intern Tasks &amp; AI Tools</div></div>
     </div>
     <div id="content-intern-work"></div>
+  </div>
+
+  <!-- ===================== CALENDAR ===================== -->
+  <div id="screen-calendar" class="screen hidden">
+    <div class="screen-hdr">
+      <button class="btn-back" onclick="nav('home')">‹ กลับ</button>
+      <div><div class="screen-title">📅 ปฏิทินนับถอยหลัง</div><div class="screen-en">Internship Countdown Calendar</div></div>
+    </div>
+    <div id="content-calendar"></div>
   </div>
 
 </div>

@@ -6,7 +6,10 @@
 let S = {
   xp: 0, level: 1, streak: 0,
   badges: [], completedQuizzes: 0,
-  quizState: null
+  quizState: null,
+  calendarTicks: {},
+  calStreak: 0,
+  lastTickDate: null
 };
 
 const XP_PER_LEVEL = 100;
@@ -24,7 +27,13 @@ const ALL_BADGES = [
   { id: 'safety_read', icon: '🛡️', name: 'Safety Aware',      cond: s => s.badges.includes('safety_read') },
   { id: 'plant_pro',   icon: '🏭', name: 'Plant Explorer',    cond: s => s.badges.includes('plant_pro') },
   { id: 'xp_300',      icon: '💫', name: '300 XP!',           cond: s => s.xp >= 300 },
-  { id: 'streak_3',    icon: '🔥', name: '3-Day Streak!',     cond: s => s.streak >= 3 }
+  { id: 'streak_3',    icon: '🔥', name: '3-Day Streak!',     cond: s => s.streak >= 3 },
+  { id: 'first_tick',   icon: '✅', name: 'วันแรก!',         cond: s => Object.keys(s.calendarTicks||{}).length >= 1 },
+  { id: 'week_done',    icon: '📅', name: '1 สัปดาห์แล้ว!',  cond: s => Object.keys(s.calendarTicks||{}).length >= 5 },
+  { id: 'presenter',    icon: '🎤', name: 'Presenter!',       cond: s => (s.calendarTicks||{})['2026-06-30'] },
+  { id: 'half_done',    icon: '🌟', name: 'ครึ่งทางแล้ว!',    cond: s => Object.keys(s.calendarTicks||{}).length >= 22 },
+  { id: 'cal_streak_7', icon: '💪', name: '7-Day Streak!',    cond: s => (s.calStreak||0) >= 7 },
+  { id: 'complete',     icon: '🎓', name: 'จบฝึกงาน!',       cond: s => Object.keys(s.calendarTicks||{}).length >= 43 }
 ];
 const ENCOURAGEMENTS = [
   'นุ่นนเก่งมากเลยที่เตรียมตัวล่วงหน้านะคะ! 💕',
@@ -41,6 +50,28 @@ const MASCOT_QUIZ_HINTS = {
 };
 const CORRECT_MSGS = ['เก่งมากเลย! 🎉','ถูกต้องเลยค่ะ! ✨','สุดยอดมาก! 🌟','ดีมากค่ะ! 💕','เยี่ยมเลย! 🏆'];
 const WRONG_MSGS   = ['ไม่เป็นไรเลยนะคะ! มาเรียนรู้ด้วยกัน 💕','ตอบผิดไม่ใช่เรื่องน่าอายค่ะ เราเรียนรู้จากมัน 🐧','ครั้งหน้าจะจำได้แน่นอน! ✨','ข้อนี้ยากนะคะ ไม่แปลกเลย 🐼'];
+
+// ─── CALENDAR CONSTANTS ──────────────────────────────────────
+const INTERN_START = new Date(2026, 5, 1);  // June 1, 2026
+const INTERN_END   = new Date(2026, 6, 31); // July 31, 2026
+const HOLIDAYS_2026 = {
+  '2026-06-01': 'วันวิสาขบูชา (ชดเชย)',
+  '2026-06-03': 'วันเฉลิมฯ สมเด็จพระราชินี',
+  '2026-07-28': 'วันเฉลิมฯ ร.10',
+  '2026-07-29': 'วันอาสาฬหบูชา',
+  '2026-07-30': 'วันเข้าพรรษา'
+};
+const MILESTONES = {
+  '2026-06-30': { icon: '📊', label: 'Half Progress Presentation!', label_th: 'วันนำเสนอโปรเจกต์ครึ่งทาง!', badge: 'presenter' }
+};
+const TICK_CELEBRATE_MSGS = [
+  'เก่งมากเลยนุ่นน! ผ่านไปอีกวันแล้ว! 💕',
+  'สุดยอด! อีกหนึ่งวันที่ทำได้ดี! 🌟',
+  'ปรบมือให้นุ่นน! วันนี้ก็ผ่านไปด้วยดี! 🎉',
+  'ยอดเยี่ยมมากค่ะ! พรุ่งนี้ก็เหมือนกัน! ✨',
+  'นุ่นนทำได้! ใกล้เป้าหมายอีกนิดแล้ว! 🐧💕',
+  'เยี่ยมเลย! วันนี้คือชัยชนะอีกวัน! 🏆'
+];
 
 // ─── UTILS ───────────────────────────────────────────────────
 const rand = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -131,7 +162,8 @@ function nav(to) {
     'quiz-mode':         loadQuizMode,
     'intern-work':       loadInternWork,
     'internship-life':   loadInternshipLife,
-    'life-safety':       loadLifeSafety
+    'life-safety':       loadLifeSafety,
+    'calendar':          loadCalendar
   };
   if (loaders[to]) loaders[to]();
 }
@@ -146,6 +178,7 @@ function renderHome() {
   const encImg = qs('enc-img');
   if (encImg) encImg.src = hr < 7 || hr >= 22 ? 'assets/mascot_gwinn_sleepy.png' : poses[Math.floor(Math.random() * poses.length)];
   qs('enc-msg').textContent = rand(ENCOURAGEMENTS);
+  renderCountdownWidget();
   checkBadges();
 }
 
@@ -822,6 +855,322 @@ function accordion(titleTh, titleEn, bodyHTML, open=false) {
 }
 function loadingHTML() { return '<p style="text-align:center;color:var(--text3);padding:3rem;font-family:\'Outfit\',sans-serif">กำลังโหลด...</p>'; }
 function errHTML() { return '<p style="color:var(--red);padding:1rem;font-size:.85rem">โหลดข้อมูลไม่ได้ กรุณาตรวจสอบว่า server รันอยู่นะคะ</p>'; }
+
+// ─── CALENDAR HELPERS ─────────────────────────────────────────
+function dateStr(d) {
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), dd = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${dd}`;
+}
+function isWeekend(d) { return d.getDay()===0 || d.getDay()===6; }
+function isHoliday(ds) { return !!HOLIDAYS_2026[ds]; }
+function isMilestone(ds) { return !!MILESTONES[ds]; }
+function isWorkday(d) {
+  const ds = dateStr(d);
+  return !isWeekend(d) && !isHoliday(ds);
+}
+function todayStr() { return dateStr(new Date()); }
+
+function getAllWorkdays() {
+  const days = [];
+  const cur = new Date(INTERN_START);
+  while (cur <= INTERN_END) {
+    if (isWorkday(cur)) days.push(dateStr(cur));
+    cur.setDate(cur.getDate() + 1);
+  }
+  return days;
+}
+
+function calcWorkdaysLeft() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const all = getAllWorkdays();
+  return all.filter(ds => new Date(ds) >= today).length;
+}
+
+function calcProgress() {
+  const all = getAllWorkdays();
+  const ticked = Object.keys(S.calendarTicks || {}).filter(d => all.includes(d)).length;
+  return { ticked, total: all.length, pct: all.length > 0 ? Math.round(ticked / all.length * 100) : 0 };
+}
+
+// ─── COUNTDOWN WIDGET (HOME) ──────────────────────────────────
+function renderCountdownWidget() {
+  const widget = qs('countdown-widget');
+  if (!widget) return;
+  
+  const left = calcWorkdaysLeft();
+  const prog = calcProgress();
+  const today = todayStr();
+  const isTodayTicked = (S.calendarTicks || {})[today];
+  const todayDate = new Date();
+  const dayNames = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+  const monthNames = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const todayLabel = `วัน${dayNames[todayDate.getDay()]}ที่ ${todayDate.getDate()} ${monthNames[todayDate.getMonth()]}`;
+  
+  // SVG ring
+  const r = 30, c = Math.PI * 2 * r;
+  const offset = c - (prog.pct / 100) * c;
+  
+  // Streak
+  const streak = S.calStreak || 0;
+  
+  const tickBtnClass = isTodayTicked ? 'cw-tick-btn ticked' : 'cw-tick-btn';
+  const tickBtnText = isTodayTicked ? '✓ เสร็จแล้ววันนี้! 💕' : '✓ เสร็จวันนี้แล้ว!';
+  const isWorkdayToday = isWorkday(todayDate);
+  
+  widget.innerHTML = `
+    <div class="cw-top">
+      <div class="cw-ring-wrap">
+        <svg class="cw-ring-svg" viewBox="0 0 72 72">
+          <circle class="cw-ring-bg" cx="36" cy="36" r="${r}"></circle>
+          <circle class="cw-ring-fg" cx="36" cy="36" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${offset}"></circle>
+        </svg>
+        <div class="cw-ring-pct">${prog.pct}%</div>
+      </div>
+      <div class="cw-info">
+        <div class="cw-days-left">${left}</div>
+        <div class="cw-days-label">วันทำงานที่เหลือ</div>
+        ${streak > 0 ? `<div class="cw-streak">🔥 ${streak} วันต่อเนื่อง!</div>` : ''}
+      </div>
+      <img src="assets/mascot_penguin.png" class="cw-mascot" alt=""/>
+    </div>
+    <div class="cw-bottom">
+      <span class="cw-today-label">${todayLabel}</span>
+      ${isWorkdayToday ? `<button class="${tickBtnClass}" onclick="event.stopPropagation();tickToday()">${tickBtnText}</button>` : '<span class="cw-today-label" style="color:var(--pink)">🎉 วันนี้หยุดค่ะ!</span>'}
+    </div>
+  `;
+}
+
+// ─── CALENDAR SCREEN ──────────────────────────────────────────
+function loadCalendar() {
+  const cont = qs('content-calendar');
+  const prog = calcProgress();
+  const left = calcWorkdaysLeft();
+  const streak = S.calStreak || 0;
+  
+  let html = '<div class="content-wrap">';
+  
+  // Stats bar
+  html += `<div class="cal-stats">
+    <div class="cal-stat"><div class="cal-stat-val">${prog.ticked}</div><div class="cal-stat-label">วันที่ผ่านแล้ว</div></div>
+    <div class="cal-stat"><div class="cal-stat-val">${left}</div><div class="cal-stat-label">วันที่เหลือ</div></div>
+    <div class="cal-stat"><div class="cal-stat-val">${prog.pct}%</div><div class="cal-stat-label">ความคืบหน้า</div></div>
+    <div class="cal-stat"><div class="cal-stat-val" style="color:var(--warm)">${streak}🔥</div><div class="cal-stat-label">Streak</div></div>
+  </div>`;
+  
+  // Render June
+  html += renderMonth(2026, 5, 'มิถุนายน 2026', 'June 2026');
+  // Render July
+  html += renderMonth(2026, 6, 'กรกฎาคม 2026', 'July 2026');
+  
+  // Legend
+  html += `<div class="cal-legend">
+    <div class="cal-legend-item"><div class="cal-legend-dot" style="background:linear-gradient(135deg,var(--pink),var(--pink2))"></div>✓ เสร็จแล้ว</div>
+    <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--pink-bg);border:1px solid var(--pink)"></div>วันนี้</div>
+    <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(253,203,110,.2)"></div>วันหยุด</div>
+    <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(255,255,255,.06);border:1px solid var(--border)"></div>วันทำงาน</div>
+  </div>`;
+  
+  // Holiday info
+  const holidayEntries = Object.entries(HOLIDAYS_2026);
+  if (holidayEntries.length) {
+    html += `<div class="cal-holiday-info">
+      <div class="cal-holiday-title">🏖️ วันหยุดในช่วงฝึกงาน</div>
+      <div class="cal-holiday-list">`;
+    holidayEntries.forEach(([ds, name]) => {
+      const d = new Date(ds);
+      html += `<div class="cal-holiday-item">📌 ${d.getDate()}/${d.getMonth()+1} — ${name}</div>`;
+    });
+    html += `</div></div>`;
+  }
+  
+  html += '</div>';
+  cont.innerHTML = html;
+}
+
+function renderMonth(year, month, titleTh, titleEn) {
+  const firstDay = new Date(year, month, 1).getDay(); // 0=Sun
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const today = todayStr();
+  
+  let html = `<div class="cal-month-wrap">`;
+  html += `<div class="cal-month-title">📅 ${titleTh} <span class="cal-month-sub">${titleEn}</span></div>`;
+  
+  // Weekday headers
+  html += `<div class="cal-weekday-row">`;
+  ['อา','จ','อ','พ','พฤ','ศ','ส'].forEach(d => {
+    html += `<div class="cal-weekday">${d}</div>`;
+  });
+  html += `</div>`;
+  
+  html += `<div class="cal-grid">`;
+  
+  // Empty cells before first day
+  for (let i = 0; i < firstDay; i++) {
+    html += `<div class="cal-day empty"></div>`;
+  }
+  
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(year, month, d);
+    const ds = dateStr(date);
+    const isTicked = (S.calendarTicks || {})[ds];
+    const isToday = ds === today;
+    const isWknd = isWeekend(date);
+    const isHol = isHoliday(ds);
+    const isMile = isMilestone(ds);
+    const isPast = date < new Date(new Date().setHours(0,0,0,0));
+    const isWork = !isWknd && !isHol;
+    
+    let cls = 'cal-day';
+    let title = '';
+    let onclick = '';
+    
+    if (isTicked) {
+      cls += ' ticked';
+    } else if (isToday && isWork) {
+      cls += ' today';
+      onclick = `onclick="tickDay('${ds}',this)"`;
+    } else if (isWknd) {
+      cls += ' weekend';
+    } else if (isHol) {
+      cls += ' holiday';
+      title = `title="${HOLIDAYS_2026[ds]}"`;
+    } else if (isPast) {
+      cls += ' past';
+    } else if (isWork) {
+      cls += ' workday';
+    }
+    
+    if (isMile) {
+      cls += ' milestone';
+      if (!title) title = `title="${MILESTONES[ds].label_th}"`;
+    }
+    
+    html += `<div class="${cls}" ${title} ${onclick}>
+      <span class="cal-day-num">${d}</span>
+      <span class="cal-day-dot"></span>
+      ${isTicked ? '<span class="cal-check">✓</span>' : ''}
+    </div>`;
+  }
+  
+  html += `</div></div>`;
+  return html;
+}
+
+// ─── TICK DAY ─────────────────────────────────────────────────
+function tickToday() {
+  const today = todayStr();
+  if ((S.calendarTicks || {})[today]) return;
+  // Find the widget button to pass for confetti origin
+  const btn = document.querySelector('.cw-tick-btn');
+  tickDay(today, btn);
+}
+
+function tickDay(ds, el) {
+  if (!S.calendarTicks) S.calendarTicks = {};
+  if (S.calendarTicks[ds]) return;
+  
+  // Mark ticked
+  S.calendarTicks[ds] = true;
+  
+  // Update streak
+  const lastTick = S.lastTickDate;
+  if (lastTick) {
+    const last = new Date(lastTick);
+    const current = new Date(ds);
+    // Find previous workday
+    const prev = new Date(current);
+    prev.setDate(prev.getDate() - 1);
+    while (!isWorkday(prev) && prev >= INTERN_START) {
+      prev.setDate(prev.getDate() - 1);
+    }
+    if (dateStr(prev) === lastTick) {
+      S.calStreak = (S.calStreak || 0) + 1;
+    } else {
+      S.calStreak = 1;
+    }
+  } else {
+    S.calStreak = 1;
+  }
+  S.lastTickDate = ds;
+  save();
+  
+  // Award XP (base + random bonus)
+  const baseXP = 15;
+  const bonusXP = 5 + Math.floor(Math.random() * 21); // 5-25
+  awardXP(baseXP + bonusXP);
+  
+  // Confetti!
+  if (el) triggerConfetti(el);
+  
+  // Re-render
+  renderCountdownWidget();
+  if (qs('content-calendar') && qs('content-calendar').innerHTML) loadCalendar();
+  
+  // Check milestone
+  if (MILESTONES[ds]) {
+    setTimeout(() => showMilestoneCelebration(ds), 600);
+  }
+  
+  checkBadges();
+}
+
+// ─── CONFETTI ─────────────────────────────────────────────────
+function triggerConfetti(el) {
+  const rect = el ? el.getBoundingClientRect() : { left: window.innerWidth/2, top: window.innerHeight/2, width: 0, height: 0 };
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+  
+  const colors = ['#ff6b9d','#ff85b3','#fdcb6e','#48dbfb','#a29bfe','#1dd1a1','#ff9f43','#fff'];
+  
+  for (let i = 0; i < 30; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    const angle = (Math.random() * Math.PI * 2);
+    const dist = 80 + Math.random() * 160;
+    piece.style.cssText = `
+      left:${cx}px;top:${cy}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${4+Math.random()*6}px;height:${4+Math.random()*6}px;
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      --cx:${Math.cos(angle)*dist}px;
+      --cy:${Math.sin(angle)*dist - 60}px;
+      --cr:${Math.random()*720-360}deg;
+      animation-delay:${Math.random()*.15}s;
+    `;
+    container.appendChild(piece);
+  }
+  
+  setTimeout(() => container.remove(), 2000);
+}
+
+// ─── MILESTONE CELEBRATION ────────────────────────────────────
+function showMilestoneCelebration(ds) {
+  const m = MILESTONES[ds];
+  if (!m) return;
+  
+  const overlay = document.createElement('div');
+  overlay.className = 'milestone-overlay';
+  overlay.innerHTML = `
+    <div class="milestone-card">
+      <div class="milestone-icon">${m.icon}</div>
+      <div class="milestone-title">${m.label_th}</div>
+      <div class="milestone-msg">นุ่นนทำได้ดีมากเลยค่ะ! 💕<br>วันนี้คือวันสำคัญ — เราภูมิใจในตัวนุ่นนมากค่ะ!<br><br>
+        <img src="assets/mascot_gwinn_excited.png" style="width:64px;height:64px;object-fit:contain" alt=""/>
+      </div>
+      <div class="milestone-badge">${m.icon} Badge Unlocked: ${m.label}</div>
+      <button class="milestone-close" onclick="this.closest('.milestone-overlay').remove()">ปิด 💕</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  
+  // Extra confetti burst for milestones
+  setTimeout(() => triggerConfetti(overlay.querySelector('.milestone-card')), 300);
+  setTimeout(() => triggerConfetti(overlay.querySelector('.milestone-card')), 600);
+}
 
 // ─── INIT ─────────────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded', () => {
